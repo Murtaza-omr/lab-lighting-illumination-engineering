@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="circuit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 62 — مختبر هندسة الإضاءة والإنارة | المطور مرتضى</title>
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='38' r='24' fill='%23fbbf24' stroke='%2334d399' stroke-width='6'/%3E%3Cpath d='M38 68h24M42 80h16' stroke='%237dd3fc' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:title" content="LAB 62 — Lighting &amp; Illumination Engineering Lab">
+<meta property="og:description" content="Bilingual interactive lighting engineering university lab by Developer Mortada. Educational only.">
+<meta name="description" content="Lighting & Illumination Engineering Lab — LAB 62 by Developer Mortada. Bilingual interactive university lab: photometry and workplane grid, lumen method with simplified editable CU table, daylight factor and autonomy-lite, CCT/CRI/flicker/simplified UGR estimate, lighting energy and retrofit economics, street and emergency lighting, strict illuminance CSV analysis. Educational only — not a lighting design or compliance certification; no manufacturer IES photometry.">
+<style>
+:root{color-scheme:dark;--bg:#050b1d;--panel:rgba(13,30,64,.88);--panel2:rgba(10,24,52,.94);--ink:#e8f3ff;--mut:#a5c8ea;--em:#34d399;--sky:#7dd3fc;--vio:#a78bfa;--red:#ef4444;--amber:#fbbf24;--line:rgba(125,211,252,.35)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1100px 600px at 85% -5%,#0d3a2e 0,transparent 60%),radial-gradient(900px 550px at 5% 0,#2a1650 0,transparent 55%),var(--bg);color:var(--ink);line-height:1.65}
+#mzScroll{position:fixed;top:0;inset-inline-start:0;height:4px;width:0;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));z-index:60}
+#mzGlow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(251,191,36,.18),transparent 65%);z-index:0;transform:translate(-50%,-50%)}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 16px 90px}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;background:#0b2a4a;color:#fff;padding:8px 14px;border-radius:10px;z-index:70}
+.skip:focus{top:8px}
+nav{-webkit-backdrop-filter:blur(14px) saturate(1.4);position:sticky;top:8px;z-index:50;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:rgba(8,20,44,.88);backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line);border-radius:16px;padding:8px 10px}
+nav a{color:var(--ink);text-decoration:none;padding:11px 10px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;font-size:.92rem}
+nav a:hover,nav a:focus{background:rgba(56,189,248,.18)}
+nav .sp{flex:1}
+.btn{cursor:pointer;border:1px solid rgba(52,211,153,.55);color:#04160f;font-weight:700;border-radius:12px;padding:9px 16px;min-height:44px;background:linear-gradient(100deg,var(--em),var(--sky),var(--vio),var(--em));background-size:240% 100%;animation:flow 6s linear infinite;position:relative;overflow:hidden;font:inherit}
+.btn.ghost{background:rgba(14,32,66,.92);color:var(--ink);border-color:var(--line)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@keyframes flow{to{background-position:240% 0}}
+.hero{margin-top:16px}
+.mz-scene{height:300px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 78% 22%,#134e4a,#123a5e 45%,#07122b 78%);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.mz-scene canvas{width:100%;height:100%;display:block}
+h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.25;margin:18px 0 6px;background:linear-gradient(100deg,var(--em),var(--sky),var(--vio),var(--em));background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+.sub{color:var(--mut);font-size:1.05rem;margin:0 0 8px}
+.credit{font-weight:700}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 12px;margin:3px 2px;color:var(--sky);font-size:.88rem;background:rgba(14,32,66,.7)}
+.warn{border:1px solid rgba(251,191,36,.55);background:rgba(80,55,5,.35);border-radius:14px;padding:12px 16px;margin:14px 0}
+.card{scroll-margin-top:96px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;margin:22px 0;backdrop-filter:blur(10px);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio),var(--em));background-size:240% 100%;animation:flow 8s linear infinite}
+.card h2{margin:0 0 6px;font-size:1.45rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ic{width:34px;height:34px;flex:0 0 34px;color:var(--amber);animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.note{color:var(--mut);margin:4px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label.f{display:block;background:var(--panel2);border:1px solid rgba(125,211,252,.22);border-radius:14px;padding:10px 12px}
+label.f span{display:block;font-size:.9rem;color:var(--mut);margin-bottom:6px}
+label.f input,label.f select{width:100%;background:#071633;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;min-height:44px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.out{background:linear-gradient(160deg,rgba(6,40,34,.9),rgba(10,24,52,.95));border:1px solid rgba(52,211,153,.4);border-radius:14px;padding:12px 14px}
+.out .k{color:var(--mut);font-size:.9rem}
+.out .v{font-size:1.5rem;font-weight:800;color:var(--em);direction:ltr;text-align:start;unicode-bidi:embed}
+.out .u{color:var(--sky);font-size:.9rem;font-weight:600}
+.err{display:none;border:1px solid rgba(239,68,68,.6);background:rgba(80,10,10,.35);border-radius:12px;padding:10px 14px;margin-top:14px}
+.err.show{display:block}
+.status{margin-top:12px;color:var(--sky);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:14px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative;overflow:hidden;animation:pulseGlow 4.5s ease-in-out infinite}
+.kpi::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));background-size:240% 100%;animation:flow 6s linear infinite}
+.kpi .k{color:var(--mut);font-size:.88rem;min-height:2.6em}
+.kpi .v{font-size:1.55rem;font-weight:800;background:linear-gradient(100deg,var(--em),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;text-align:start;unicode-bidi:embed}
+.kpi .u{color:var(--sky);font-size:.85rem;direction:ltr;text-align:start;unicode-bidi:embed}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 rgba(52,211,153,0)}50%{box-shadow:0 0 20px rgba(56,189,248,.30)}}
+.chartbox{margin-top:16px;background:var(--panel2);border:1px solid rgba(125,211,252,.22);border-radius:14px;padding:12px}
+.chartbox h3{margin:0 0 8px;font-size:1rem;color:var(--sky)}
+canvas.chart{width:100%;height:230px;display:block}
+textarea{width:100%;min-height:150px;font-size:16px;background:#071633;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:ui-monospace,Consolas,monospace;direction:ltr;text-align:left}
+.rowbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+code{background:rgba(56,189,248,.14);padding:1px 7px;border-radius:7px;direction:ltr;unicode-bidi:embed}
+.eq{margin:8px 0;padding-inline-start:14px;border-inline-start:3px solid var(--em)}
+#eventLog{margin:10px 0 0;padding-inline-start:20px;color:var(--mut);font-size:.92rem}
+footer{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;color:var(--mut);text-align:center}
+footer a{color:var(--sky);display:inline-block;padding:10px 4px}
+.chartbox h3,#dashboard h3{color:var(--sky)}
+label.f span{min-height:2.6em}
+.note{max-width:78ch}
+.msg{unicode-bidi:plaintext}
+#sabBtn{position:fixed;bottom:20px;inset-inline-end:20px;z-index:80;width:68px;height:68px;border-radius:50%;border:3px solid rgba(255,255,255,.75);cursor:pointer;background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 45%,#991b1b 100%);box-shadow:0 12px 34px rgba(239,68,68,.5);animation:bob 3s ease-in-out infinite;padding:0}
+#sabBtn .eye{position:absolute;top:24px;width:13px;height:16px;background:#fff;border-radius:50%}
+#sabBtn .eye.l{inset-inline-start:17px}#sabBtn .eye.r{inset-inline-end:17px}
+#sabBtn .pupil{position:absolute;top:4px;left:3px;width:7px;height:8px;background:#111827;border-radius:50%}
+#sabBtn .mouth{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);width:22px;height:11px;border-bottom:4px solid #450a0a;border-radius:50%}
+#sabPanel{position:fixed;bottom:100px;inset-inline-end:16px;z-index:81;width:min(390px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 130px));max-height:min(560px,calc(100dvh - 130px));display:none;flex-direction:column;background:rgba(7,18,40,.97);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#sabPanel.open{display:flex}
+#sabHead{padding:13px 16px;background:linear-gradient(100deg,rgba(153,27,27,.85),rgba(14,32,66,.95));font-weight:800;display:flex;justify-content:space-between;align-items:center}
+#sabMsgs{overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:110px;flex:1 1 auto}
+.msg{max-width:88%;padding:10px 13px;border-radius:15px;white-space:pre-wrap;word-break:break-word}
+.msg.me{align-self:flex-end;background:rgba(52,211,153,.22);border:1px solid rgba(52,211,153,.45)}
+.msg.sab{align-self:flex-start;background:rgba(56,189,248,.14);border:1px solid rgba(125,211,252,.35)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
+.chip{cursor:pointer;border:1px solid var(--line);background:rgba(14,32,66,.9);color:var(--ink);border-radius:999px;padding:7px 11px;font:inherit;font-size:.86rem;min-height:44px}
+#sabForm{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+#sabInput{flex:1;background:#071633;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;min-width:0}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){h1,.kpi .v{color:var(--sky)}}
+@media (forced-colors:active){h1,.kpi .v{color:CanvasText;background:none}}
+@media (max-width:900px){.card{scroll-margin-top:140px}}
+@media (max-width:560px){.wrap{padding:10px 10px 90px}.card{padding:14px;scroll-margin-top:110px}nav{flex-wrap:nowrap;overflow-x:auto}#langBtn{position:sticky;inset-inline-end:0;flex:0 0 auto}nav a{white-space:nowrap}.mz-scene{height:230px}nav{gap:4px}nav a{padding:10px 7px;font-size:.86rem}.kpi .v{font-size:1.3rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}#mzGlow{display:none}}
+</style>
+</head>
+<body>
+<div id="mzScroll" aria-hidden="true"></div>
+<div id="mzGlow" aria-hidden="true"></div>
+<a class="skip" href="#dashboard" data-ar="تخطَّ إلى لوحة المؤشرات" data-en="Skip to dashboard">تخطَّ إلى لوحة المؤشرات</a>
+<div class="wrap">
+<nav aria-label="Lab navigation" data-ar-aria="تنقل المختبر" data-en-aria="Lab navigation">
+<a href="#dashboard" data-ar="اللوحة" data-en="Dashboard">اللوحة</a>
+<a href="#photometry" data-ar="القياس الضوئي" data-en="Photometry">القياس الضوئي</a>
+<a href="#lumen" data-ar="طريقة اللومن" data-en="Lumen method">طريقة اللومن</a>
+<a href="#daylight" data-ar="ضوء النهار" data-en="Daylight">ضوء النهار</a>
+<a href="#color" data-ar="اللون والجودة" data-en="Color &amp; quality">اللون والجودة</a>
+<a href="#energy" data-ar="الطاقة" data-en="Energy">الطاقة</a>
+<a href="#outdoor" data-ar="خارجي وطوارئ" data-en="Outdoor &amp; emergency">خارجي وطوارئ</a>
+<a href="#csv" data-ar="قياسات CSV" data-en="Survey CSV">قياسات CSV</a>
+<a href="#equations" data-ar="المعادلات" data-en="Equations">المعادلات</a>
+<span class="sp"></span>
+<button class="btn ghost" id="langBtn" type="button">English</button>
+</nav>
+
+<header class="hero">
+<div class="mz-scene"><canvas id="heroCanvas" role="img" aria-label="Animated ceiling luminaires" data-ar-aria="وحدات إنارة سقف متحركة بمخاريط ضوء وشعاع نافذة" data-en-aria="Animated ceiling luminaires with light cones and a window daylight beam"></canvas></div>
+<h1 data-ar="LAB 62 — مختبر هندسة الإضاءة والإنارة" data-en="LAB 62 — Lighting &amp; Illumination Engineering Lab">LAB 62 — مختبر هندسة الإضاءة والإنارة</h1>
+<p class="sub" data-ar="مختبر جامعي تفاعلي: قياس ضوئي وشبكة مستوى عمل، طريقة لومن بجدول CU مبسّط قابل للتحرير، عامل ضوء نهار واستقلالية مبسّطة، لون ووميض وتقدير وهج مبسّط موسوم، طاقة إضاءة واقتصاد تحديث، إنارة شوارع وطوارئ، وتحليل قياسات CSV صارم — حسابات حقيقية على مدخلاتك في المتصفح." data-en="An interactive university lab: photometry with a workplane grid, lumen method with a simplified editable CU table, daylight factor and autonomy-lite, color/flicker and a labelled simplified glare estimate, lighting energy and retrofit economics, street and emergency lighting, and strict survey CSV analysis — real calculations on your inputs, in your browser.">مختبر جامعي تفاعلي: قياس ضوئي وشبكة مستوى عمل، طريقة لومن بجدول CU مبسّط قابل للتحرير، عامل ضوء نهار واستقلالية مبسّطة، لون ووميض وتقدير وهج مبسّط موسوم، طاقة إضاءة واقتصاد تحديث، إنارة شوارع وطوارئ، وتحليل قياسات CSV صارم — حسابات حقيقية على مدخلاتك في المتصفح.</p>
+<p class="credit"><span data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada / المطور مرتضى">المطور مرتضى / Developer Mortada</span> · Developer: MURTAZA · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</p>
+<div>
+<span class="badge" data-ar="ثنائي اللغة عربي/إنجليزي" data-en="Bilingual Arabic/English">ثنائي اللغة عربي/إنجليزي</span>
+<span class="badge" data-ar="حسابات حقيقية فورية" data-en="Real live calculations">حسابات حقيقية فورية</span>
+<span class="badge" data-ar="عيّنة اصطناعية موسومة" data-en="Labelled synthetic sample">عيّنة اصطناعية موسومة</span>
+<span class="badge" data-ar="تصدير CSV/JSON" data-en="CSV/JSON export">تصدير CSV/JSON</span>
+</div>
+<div class="warn" role="note">
+<strong data-ar="حدود صريحة: " data-en="Honest limits: ">حدود صريحة: </strong>
+<span data-ar="هذا المختبر تعليمي فقط. ليس تصميم إضاءة ولا شهادة مطابقة لمعايير (EN 12464 أو غيرها)، ولا يستخدم بيانات فوتومترية IES من مصنّع. جداول CU وتقدير UGR ونموذج ضوء النهار والاقتصاد هنا مبسّطة وموسومة في مكانها — لا تُستخدم لاعتماد مشروع حقيقي؛ راجع مهندس إضاءة مؤهلاً وبيانات المصنّع والمعايير السارية." data-en="This lab is educational only. It is not a lighting design or a compliance certification (EN 12464 or otherwise), and it uses no manufacturer IES photometry. The CU table, UGR estimate, daylight model and economics here are simplified and labelled in place — do not use them to approve a real project; consult a qualified lighting engineer, manufacturer data and current standards.">هذا المختبر تعليمي فقط. ليس تصميم إضاءة ولا شهادة مطابقة لمعايير (EN 12464 أو غيرها)، ولا يستخدم بيانات فوتومترية IES من مصنّع. جداول CU وتقدير UGR ونموذج ضوء النهار والاقتصاد هنا مبسّطة وموسومة في مكانها — لا تُستخدم لاعتماد مشروع حقيقي؛ راجع مهندس إضاءة مؤهلاً وبيانات المصنّع والمعايير السارية.</span>
+</div>
+</header>
+
+<section class="card" id="dashboard" tabindex="-1">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg><span data-ar="لوحة المؤشرات الحية (14 مؤشراً محسوباً)" data-en="Live dashboard (14 computed indicators)">لوحة المؤشرات الحية (14 مؤشراً محسوباً)</span></h2>
+<p class="note" data-ar="تُحسب المؤشرات فوراً من مدخلات الأقسام السبعة أدناه. القيم الافتراضية مثال تعليمي بمدخلات افتراضية — ليست قياسات لغرفة حقيقية. عدّل أي مدخل وستتحدث اللوحة؛ المدخل غير الصالح يفرّغ مؤشراته بدل إبقاء نتائج قديمة." data-en="Indicators compute instantly from the seven sections below. Defaults are an educational example with assumed inputs — not measurements of a real room. Edit any input and the dashboard updates; an invalid input clears its indicators instead of keeping stale results.">تُحسب المؤشرات فوراً من مدخلات الأقسام السبعة أدناه. القيم الافتراضية مثال تعليمي بمدخلات افتراضية — ليست قياسات لغرفة حقيقية. عدّل أي مدخل وستتحدث اللوحة؛ المدخل غير الصالح يفرّغ مؤشراته بدل إبقاء نتائج قديمة.</p>
+<div class="kpis" id="kpis"></div>
+<div class="rowbtns">
+<button class="btn" id="expCsv" type="button" data-ar="تصدير النتائج CSV" data-en="Export results CSV">تصدير النتائج CSV</button>
+<button class="btn ghost" id="expJson" type="button" data-ar="تصدير النتائج JSON" data-en="Export results JSON">تصدير النتائج JSON</button>
+</div>
+<h3 data-ar="سجل الأحداث" data-en="Event log">سجل الأحداث</h3>
+<ul id="eventLog" aria-live="polite"></ul>
+</section>
+
+<section class="card" id="photometry">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M12 2v2M4.9 4.9l1.4 1.4M19.1 4.9l-1.4 1.4M9 16h6M10 20h4"/></svg><span data-ar="1 — القياس الضوئي وشبكة مستوى العمل" data-en="1 — Photometry &amp; workplane grid">1 — القياس الضوئي وشبكة مستوى العمل</span></h2>
+<p class="note" data-ar="إضاءة نقطة من وحدات إنارة نقطية بقانون التربيع العكسي وجيب التمام: E = Σ I·cosθ/d² حيث cosθ = h/d، بشدة I ثابتة تدخلها (لا توزيع فوتومتري IES). الشبكة 20×12 نقطة على مستوى العمل من ترتيب صفوف×أعمدة منتظم؛ الخريطة الحرارية محسوبة حياً. النصوع L ≈ I/A للمصدر، والمخرجية المنعكسة M = ρ·Eavg، والفعالية = Φ/P. الشدة والتدفق مدخلان مستقلان هنا — اتساقهما مسؤوليتك." data-en="Point illuminance from point luminaires by the inverse-square and cosine laws: E = Σ I·cosθ/d² with cosθ = h/d, at a constant intensity I you enter (no IES photometric distribution). The grid is 20×12 workplane points from a regular rows×cols layout; the heatmap is computed live. Luminance L ≈ I/A for the source, reflected exitance M = ρ·Eavg, efficacy = Φ/P. Intensity and flux are independent inputs here — their consistency is your responsibility.">إضاءة نقطة من وحدات إنارة نقطية بقانون التربيع العكسي وجيب التمام: E = Σ I·cosθ/d² حيث cosθ = h/d، بشدة I ثابتة تدخلها (لا توزيع فوتومتري IES). الشبكة 20×12 نقطة على مستوى العمل من ترتيب صفوف×أعمدة منتظم؛ الخريطة الحرارية محسوبة حياً. النصوع L ≈ I/A للمصدر، والمخرجية المنعكسة M = ρ·Eavg، والفعالية = Φ/P. الشدة والتدفق مدخلان مستقلان هنا — اتساقهما مسؤوليتك.</p>
+<div class="grid">
+<label class="f"><span data-ar="طول الغرفة L (m) — مشترك" data-en="Room length L (m) — shared">طول الغرفة L (m) — مشترك</span><input id="roomL" type="number" step="any" value="10" min="0"></label>
+<label class="f"><span data-ar="عرض الغرفة W (m) — مشترك" data-en="Room width W (m) — shared">عرض الغرفة W (m) — مشترك</span><input id="roomW" type="number" step="any" value="6" min="0"></label>
+<label class="f"><span data-ar="ارتفاع الوحدة فوق مستوى العمل h (m)" data-en="Luminaire height above workplane h (m)">ارتفاع الوحدة فوق مستوى العمل h (m)</span><input id="mountH" type="number" step="any" value="2.2" min="0"></label>
+<label class="f"><span data-ar="صفوف الترتيب" data-en="Layout rows">صفوف الترتيب</span><input id="rows" type="number" step="1" value="3" min="1"></label>
+<label class="f"><span data-ar="أعمدة الترتيب" data-en="Layout columns">أعمدة الترتيب</span><input id="cols" type="number" step="1" value="6" min="1"></label>
+<label class="f"><span data-ar="شدة الوحدة I (cd، ثابتة)" data-en="Luminaire intensity I (cd, constant)">شدة الوحدة I (cd، ثابتة)</span><input id="intensity" type="number" step="any" value="600" min="0"></label>
+<label class="f"><span data-ar="تدفق الوحدة Φ (lm) — مشترك" data-en="Luminaire flux Φ (lm) — shared">تدفق الوحدة Φ (lm) — مشترك</span><input id="flux" type="number" step="any" value="4000" min="0"></label>
+<label class="f"><span data-ar="قدرة الوحدة P (W) — مشتركة" data-en="Luminaire power P (W) — shared">قدرة الوحدة P (W) — مشتركة</span><input id="lumPower" type="number" step="any" value="36" min="0"></label>
+<label class="f"><span data-ar="مساحة المصدر المضيئة (m²)" data-en="Luminous source area (m²)">مساحة المصدر المضيئة (m²)</span><input id="sourceArea" type="number" step="any" value="0.12" min="0"></label>
+<label class="f"><span data-ar="انعكاسية السطح ρ (0–1)" data-en="Surface reflectance ρ (0–1)">انعكاسية السطح ρ (0–1)</span><input id="reflectance" type="number" step="any" value="0.5" min="0" max="1"></label>
+<label class="f"><span data-ar="إحداثي نقطة الحساب x (m)" data-en="Calculation point x (m)">إحداثي نقطة الحساب x (m)</span><input id="pointX" type="number" step="any" value="5"></label>
+<label class="f"><span data-ar="إحداثي نقطة الحساب y (m)" data-en="Calculation point y (m)">إحداثي نقطة الحساب y (m)</span><input id="pointY" type="number" step="any" value="3"></label>
+</div>
+<div class="err" id="err1" role="alert"></div>
+<div class="res" id="res1"></div>
+<div class="chartbox"><h3 data-ar="خريطة إضاءة مستوى العمل الحرارية (lux) — النقاط البيضاء وحدات الإنارة والصليب الأحمر نقطة الحساب" data-en="Workplane illuminance heatmap (lux) — white dots are luminaires, red cross is the calculation point">خريطة إضاءة مستوى العمل الحرارية (lux) — النقاط البيضاء وحدات الإنارة والصليب الأحمر نقطة الحساب</h3><canvas class="chart" id="heatChart" role="img" aria-label="Workplane illuminance heatmap" data-ar-aria="خريطة إضاءة مستوى العمل الحرارية" data-en-aria="Workplane illuminance heatmap"></canvas></div>
+</section>
+
+<section class="card" id="lumen">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M3 15h18M9 5v14M15 5v14"/></svg><span data-ar="2 — طريقة اللومن (التجويف المناطقي)" data-en="2 — Lumen (zonal cavity) method">2 — طريقة اللومن (التجويف المناطقي)</span></h2>
+<p class="note" data-ar="نسبة تجويف الغرفة RCR = 5h(L+W)/(L·W). معامل الاستخدام CU من جدول مبسّط قابل للتحرير أدناه (استيفاء خطي بين RCR 1–5) — موسوم: ليس جدول مصنّع ولا بيانات فوتومترية. عدد الوحدات N = E·A/(Φ·CU·LLF)، والإضاءة المحققة من العدد المركّب، وفحص تباعد تقريبي S ≈ √(A/N) مقابل معيار S/h الذي تدخله. يستخدم أبعاد الغرفة وتدفق الوحدة من القسم 1." data-en="Room cavity ratio RCR = 5h(L+W)/(L·W). Coefficient of utilization CU comes from the simplified editable table below (linear interpolation between RCR 1–5) — labelled: not a manufacturer table and not photometric data. Luminaires N = E·A/(Φ·CU·LLF), achieved illuminance from the installed count, and an approximate spacing check S ≈ √(A/N) against the S/h criterion you enter. Uses room dimensions and luminaire flux from section 1.">نسبة تجويف الغرفة RCR = 5h(L+W)/(L·W). معامل الاستخدام CU من جدول مبسّط قابل للتحرير أدناه (استيفاء خطي بين RCR 1–5) — موسوم: ليس جدول مصنّع ولا بيانات فوتومترية. عدد الوحدات N = E·A/(Φ·CU·LLF)، والإضاءة المحققة من العدد المركّب، وفحص تباعد تقريبي S ≈ √(A/N) مقابل معيار S/h الذي تدخله. يستخدم أبعاد الغرفة وتدفق الوحدة من القسم 1.</p>
+<div class="grid">
+<label class="f"><span data-ar="ارتفاع السقف (m) — مشترك" data-en="Ceiling height (m) — shared">ارتفاع السقف (m) — مشترك</span><input id="ceilH" type="number" step="any" value="3.2" min="0"></label>
+<label class="f"><span data-ar="ارتفاع مستوى العمل (m)" data-en="Workplane height (m)">ارتفاع مستوى العمل (m)</span><input id="workH" type="number" step="any" value="0.8" min="0"></label>
+<label class="f"><span data-ar="تعليق الوحدة تحت السقف (m)" data-en="Luminaire suspension below ceiling (m)">تعليق الوحدة تحت السقف (m)</span><input id="susp" type="number" step="any" value="0.2" min="0"></label>
+<label class="f"><span data-ar="الإضاءة المستهدفة E (lux)" data-en="Target illuminance E (lux)">الإضاءة المستهدفة E (lux)</span><input id="targetE" type="number" step="any" value="500" min="0"></label>
+<label class="f"><span data-ar="عامل فقد الضوء LLF (0–1)" data-en="Light loss factor LLF (0–1)">عامل فقد الضوء LLF (0–1)</span><input id="llf" type="number" step="any" value="0.8" min="0" max="1"></label>
+<label class="f"><span data-ar="العدد المركّب فعلاً — مشترك" data-en="Installed luminaire count — shared">العدد المركّب فعلاً — مشترك</span><input id="installedN" type="number" step="1" value="18" min="1"></label>
+<label class="f"><span data-ar="معيار التباعد الأقصى S/h" data-en="Maximum spacing criterion S/h">معيار التباعد الأقصى S/h</span><input id="spacingCrit" type="number" step="any" value="1.5" min="0"></label>
+<label class="f"><span data-ar="CU عند RCR=1 (جدول مبسّط)" data-en="CU at RCR=1 (simplified table)">CU عند RCR=1 (جدول مبسّط)</span><input id="cu1" type="number" step="any" value="0.72" min="0" max="1"></label>
+<label class="f"><span data-ar="CU عند RCR=2" data-en="CU at RCR=2">CU عند RCR=2</span><input id="cu2" type="number" step="any" value="0.63" min="0" max="1"></label>
+<label class="f"><span data-ar="CU عند RCR=3" data-en="CU at RCR=3">CU عند RCR=3</span><input id="cu3" type="number" step="any" value="0.55" min="0" max="1"></label>
+<label class="f"><span data-ar="CU عند RCR=4" data-en="CU at RCR=4">CU عند RCR=4</span><input id="cu4" type="number" step="any" value="0.48" min="0" max="1"></label>
+<label class="f"><span data-ar="CU عند RCR=5" data-en="CU at RCR=5">CU عند RCR=5</span><input id="cu5" type="number" step="any" value="0.42" min="0" max="1"></label>
+</div>
+<div class="err" id="err2" role="alert"></div>
+<div class="res" id="res2"></div>
+<p class="status" id="status2"></p>
+</section>
+
+<section class="card" id="daylight">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg><span data-ar="3 — ضوء النهار" data-en="3 — Daylighting">3 — ضوء النهار</span></h2>
+<p class="note" data-ar="عامل ضوء النهار المتوسط بتقريب BRE المبسّط الموسوم: DF = (τ·Aw·θ)/(A·(1−ρ²)) حيث A مجموع مساحات الأسطح الداخلية وθ زاوية السماء المرئية بالدرجات. نسبة النافذة للجدار WWR من مساحة النافذة وجدار الواجهة (طول الغرفة × السقف). الاستقلالية والتوفير من ملف خارجي اصطناعي موسوم (جيبي، ذروة تدخلها، 6:00–18:00) خلال ساعات الإشغال، مع تحكم تعتيم بفعالية تدخلها. ليس محاكاة سماء ولا تقييم وهج." data-en="Average daylight factor by the labelled simplified BRE approximation: DF = (τ·Aw·θ)/(A·(1−ρ²)), A = total internal surface area, θ = visible sky angle in degrees. Window-to-wall ratio from window area and the facade wall (room length × ceiling). Autonomy and savings use a labelled synthetic exterior profile (sinusoidal, peak you enter, 06:00–18:00) over occupied hours, with dimming-control effectiveness you enter. Not a sky simulation or glare assessment.">عامل ضوء النهار المتوسط بتقريب BRE المبسّط الموسوم: DF = (τ·Aw·θ)/(A·(1−ρ²)) حيث A مجموع مساحات الأسطح الداخلية وθ زاوية السماء المرئية بالدرجات. نسبة النافذة للجدار WWR من مساحة النافذة وجدار الواجهة (طول الغرفة × السقف). الاستقلالية والتوفير من ملف خارجي اصطناعي موسوم (جيبي، ذروة تدخلها، 6:00–18:00) خلال ساعات الإشغال، مع تحكم تعتيم بفعالية تدخلها. ليس محاكاة سماء ولا تقييم وهج.</p>
+<div class="grid">
+<label class="f"><span data-ar="مساحة النافذة Aw (m²)" data-en="Window area Aw (m²)">مساحة النافذة Aw (m²)</span><input id="windowArea" type="number" step="any" value="12" min="0"></label>
+<label class="f"><span data-ar="نفاذية الزجاج τ (0–1)" data-en="Glazing transmittance τ (0–1)">نفاذية الزجاج τ (0–1)</span><input id="transmittance" type="number" step="any" value="0.7" min="0" max="1"></label>
+<label class="f"><span data-ar="زاوية السماء المرئية θ (°)" data-en="Visible sky angle θ (°)">زاوية السماء المرئية θ (°)</span><input id="skyAngle" type="number" step="any" value="65" min="0" max="90"></label>
+<label class="f"><span data-ar="متوسط انعكاسية الأسطح ρ (0–1)" data-en="Mean surface reflectance ρ (0–1)">متوسط انعكاسية الأسطح ρ (0–1)</span><input id="avgRefl" type="number" step="any" value="0.5" min="0" max="1"></label>
+<label class="f"><span data-ar="إضاءة خارجية لحظية (lux)" data-en="Instant exterior illuminance (lux)">إضاءة خارجية لحظية (lux)</span><input id="extLux" type="number" step="any" value="10000" min="0"></label>
+<label class="f"><span data-ar="ذروة الملف الاصطناعي الخارجي (lux، موسوم)" data-en="Synthetic exterior profile peak (lux, labelled)">ذروة الملف الاصطناعي الخارجي (lux، موسوم)</span><input id="peakExt" type="number" step="any" value="30000" min="0"></label>
+<label class="f"><span data-ar="بداية الإشغال (ساعة)" data-en="Occupied start (hour)">بداية الإشغال (ساعة)</span><input id="occStart" type="number" step="any" value="8" min="0" max="24"></label>
+<label class="f"><span data-ar="نهاية الإشغال (ساعة)" data-en="Occupied end (hour)">نهاية الإشغال (ساعة)</span><input id="occEnd" type="number" step="any" value="18" min="0" max="24"></label>
+<label class="f"><span data-ar="هدف ضوء النهار (lux)" data-en="Daylight target (lux)">هدف ضوء النهار (lux)</span><input id="dayTarget" type="number" step="any" value="500" min="0"></label>
+<label class="f"><span data-ar="فعالية تحكم التعتيم (0–1)" data-en="Dimming control effectiveness (0–1)">فعالية تحكم التعتيم (0–1)</span><input id="controlEff" type="number" step="any" value="0.8" min="0" max="1"></label>
+</div>
+<div class="err" id="err3" role="alert"></div>
+<div class="res" id="res3"></div>
+<p class="status" id="status3"></p>
+<div class="chartbox"><h3 data-ar="ضوء النهار الداخلي عبر اليوم (ملف اصطناعي موسوم) مقابل الهدف" data-en="Interior daylight through the day (labelled synthetic profile) vs target">ضوء النهار الداخلي عبر اليوم (ملف اصطناعي موسوم) مقابل الهدف</h3><canvas class="chart" id="dayChart" role="img" aria-label="Interior daylight profile chart" data-ar-aria="رسم ضوء النهار الداخلي" data-en-aria="Interior daylight profile chart"></canvas></div>
+</section>
+
+<section class="card" id="color">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18M12 7a5 5 0 010 10"/></svg><span data-ar="4 — اللون والجودة" data-en="4 — Color &amp; quality">4 — اللون والجودة</span></h2>
+<p class="note" data-ar="CCT وCRI قيم تدخلها من بيانات المصباح (لا تُحسب من طيف). الإحداثيات اللونية x,y تقريب بلانكيان مبسّط موسوم صالح تقريبياً 2200–6500 K. الوميض: النسبة المئوية = 100(Imax−Imin)/(Imax+Imin)، ومؤشر الوميض بتكامل عددي لشكل موجة تختاره بعمق تعديل مستنتج من Imax/Imin. تقدير UGR مبسّط موسوم صراحة: صيغة لوغاريتمية بنصوع خلفية ومصدر وزاوية مجسمة ومؤشر موضع تدخلها — ليس حساب UGR معيارياً من تخطيط وبيانات فوتومترية." data-en="CCT and CRI are values you enter from lamp data (not computed from a spectrum). Chromaticity x,y is a labelled simplified Planckian approximation, roughly valid 2200–6500 K. Flicker: percent = 100(Imax−Imin)/(Imax+Imin); flicker index by numerical integration of the waveform shape you choose at the modulation depth implied by Imax/Imin. The UGR estimate is explicitly labelled simplified: a logarithmic formula from background/source luminance, solid angle and position index you enter — not a standards UGR calculation from layout and photometry.">CCT وCRI قيم تدخلها من بيانات المصباح (لا تُحسب من طيف). الإحداثيات اللونية x,y تقريب بلانكيان مبسّط موسوم صالح تقريبياً 2200–6500 K. الوميض: النسبة المئوية = 100(Imax−Imin)/(Imax+Imin)، ومؤشر الوميض بتكامل عددي لشكل موجة تختاره بعمق تعديل مستنتج من Imax/Imin. تقدير UGR مبسّط موسوم صراحة: صيغة لوغاريتمية بنصوع خلفية ومصدر وزاوية مجسمة ومؤشر موضع تدخلها — ليس حساب UGR معيارياً من تخطيط وبيانات فوتومترية.</p>
+<div class="grid">
+<label class="f"><span data-ar="حرارة لون المصباح A ‏CCT (K)" data-en="Lamp A CCT (K)">حرارة لون المصباح A ‏CCT (K)</span><input id="cct" type="number" step="any" value="4000" min="0"></label>
+<label class="f"><span data-ar="مؤشر تجسيد لون A ‏CRI (مدخل)" data-en="Lamp A CRI (entered)">مؤشر تجسيد لون A ‏CRI (مدخل)</span><input id="cri" type="number" step="any" value="85" min="0" max="100"></label>
+<label class="f"><span data-ar="درجة حرارة لون المصباح B ‏CCT (K، مصباح ثانٍ قابل للتحرير)" data-en="Lamp B CCT (K, editable second lamp)">درجة حرارة لون المصباح B ‏CCT (K، مصباح ثانٍ قابل للتحرير)</span><input id="cctB" type="number" step="any" value="3000" min="0"></label>
+<label class="f"><span data-ar="مؤشر تجسيد لون B ‏CRI (مدخل)" data-en="Lamp B CRI (entered)">مؤشر تجسيد لون B ‏CRI (مدخل)</span><input id="criB" type="number" step="any" value="80" min="0" max="100"></label>
+<label class="f"><span data-ar="أقصى شدة ضوئية للوميض Imax (نسبية)" data-en="Flicker maximum Imax (relative)">أقصى شدة ضوئية للوميض Imax (نسبية)</span><input id="imax" type="number" step="any" value="130" min="0"></label>
+<label class="f"><span data-ar="أدنى شدة ضوئية للوميض Imin (نسبية)" data-en="Flicker minimum Imin (relative)">أدنى شدة ضوئية للوميض Imin (نسبية)</span><input id="imin" type="number" step="any" value="70" min="0"></label>
+<label class="f"><span data-ar="شكل موجة الوميض" data-en="Flicker waveform shape">شكل موجة الوميض</span><select id="waveform"><option value="sine" data-ar="جيبية" data-en="Sine">جيبية</option><option value="square" data-ar="مربعة" data-en="Square">مربعة</option><option value="triangle" data-ar="مثلثة" data-en="Triangle">مثلثة</option></select></label>
+<label class="f"><span data-ar="نصوع الخلفية Lb (cd/m²)" data-en="Background luminance Lb (cd/m²)">نصوع الخلفية Lb (cd/m²)</span><input id="bgLum" type="number" step="any" value="50" min="0"></label>
+<label class="f"><span data-ar="نصوع المصدر Ls (cd/m²)" data-en="Source luminance Ls (cd/m²)">نصوع المصدر Ls (cd/m²)</span><input id="srcLum" type="number" step="any" value="2000" min="0"></label>
+<label class="f"><span data-ar="الزاوية المجسمة للمصدر ω (sr)" data-en="Source solid angle ω (sr)">الزاوية المجسمة للمصدر ω (sr)</span><input id="solidAngle" type="number" step="any" value="0.005" min="0"></label>
+<label class="f"><span data-ar="مؤشر الموضع p" data-en="Position index p">مؤشر الموضع p</span><input id="posIndex" type="number" step="any" value="1.5" min="0"></label>
+<label class="f"><span data-ar="عدد مصادر الوهج" data-en="Glare source count">عدد مصادر الوهج</span><input id="glareN" type="number" step="1" value="18" min="1"></label>
+</div>
+<div class="err" id="err4" role="alert"></div>
+<div class="res" id="res4"></div>
+<p class="status" id="status4"></p>
+</section>
+
+<section class="card" id="energy">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg><span data-ar="5 — الطاقة والتحكم واقتصاد التحديث" data-en="5 — Energy, controls &amp; retrofit economics">5 — الطاقة والتحكم واقتصاد التحديث</span></h2>
+<p class="note" data-ar="كثافة قدرة الإضاءة LPD = القدرة المركّبة/مساحة الغرفة (العدد والقدرة من القسمين 1–2). الطاقة السنوية = القدرة × ساعات/يوم × أيام × عامل إشغال × عامل تحكم ضوء نهار تدخلها؛ الكلفة بتعريفتك وCO₂ بعامل انبعاثك (موسومان كعاملين معتمدين على المدخل). التحديث: نظام قديم بقدرة وعدد تدخلهما بنفس جدول التشغيل، استرداد بسيط وNPV-lite مبسّط موسوم بخصم وعمر تدخلهما وتوفير صيانة سنوي — ليس دراسة جدوى." data-en="Lighting power density LPD = installed power / room area (count and power from sections 1–2). Annual energy = power × hours/day × days × occupancy factor × daylight-control factor you enter; cost at your tariff and CO₂ at your emission factor (labelled input-dependent). Retrofit: an old system with power/count you enter on the same schedule, simple payback and labelled simplified NPV-lite at your discount rate, life and annual maintenance saving — not a feasibility study.">كثافة قدرة الإضاءة LPD = القدرة المركّبة/مساحة الغرفة (العدد والقدرة من القسمين 1–2). الطاقة السنوية = القدرة × ساعات/يوم × أيام × عامل إشغال × عامل تحكم ضوء نهار تدخلها؛ الكلفة بتعريفتك وCO₂ بعامل انبعاثك (موسومان كعاملين معتمدين على المدخل). التحديث: نظام قديم بقدرة وعدد تدخلهما بنفس جدول التشغيل، استرداد بسيط وNPV-lite مبسّط موسوم بخصم وعمر تدخلهما وتوفير صيانة سنوي — ليس دراسة جدوى.</p>
+<div class="grid">
+<label class="f"><span data-ar="ساعات التشغيل/يوم" data-en="Operating hours/day">ساعات التشغيل/يوم</span><input id="hoursDay" type="number" step="any" value="10" min="0" max="24"></label>
+<label class="f"><span data-ar="أيام التشغيل/سنة" data-en="Operating days/year">أيام التشغيل/سنة</span><input id="daysYear" type="number" step="any" value="250" min="0" max="366"></label>
+<label class="f"><span data-ar="عامل الإشغال (0–1)" data-en="Occupancy factor (0–1)">عامل الإشغال (0–1)</span><input id="occFactor" type="number" step="any" value="0.85" min="0" max="1"></label>
+<label class="f"><span data-ar="عامل تحكم ضوء النهار (0–1)" data-en="Daylight-control factor (0–1)">عامل تحكم ضوء النهار (0–1)</span><input id="dayFactor" type="number" step="any" value="0.8" min="0" max="1"></label>
+<label class="f"><span data-ar="تعريفة الكهرباء ($/kWh، مدخلة)" data-en="Electricity tariff ($/kWh, entered)">تعريفة الكهرباء ($/kWh، مدخلة)</span><input id="tariff" type="number" step="any" value="0.15" min="0"></label>
+<label class="f"><span data-ar="عامل الانبعاث (kgCO₂/kWh، مدخل)" data-en="Emission factor (kgCO₂/kWh, entered)">عامل الانبعاث (kgCO₂/kWh، مدخل)</span><input id="co2Factor" type="number" step="any" value="0.4" min="0"></label>
+<label class="f"><span data-ar="قدرة الوحدة القديمة (W)" data-en="Old luminaire power (W)">قدرة الوحدة القديمة (W)</span><input id="oldPower" type="number" step="any" value="58" min="0"></label>
+<label class="f"><span data-ar="عدد الوحدات القديمة" data-en="Old luminaire count">عدد الوحدات القديمة</span><input id="oldN" type="number" step="1" value="18" min="1"></label>
+<label class="f"><span data-ar="كلفة التحديث الرأسمالية ($)" data-en="Retrofit capital cost ($)">كلفة التحديث الرأسمالية ($)</span><input id="capex" type="number" step="any" value="1200" min="0"></label>
+<label class="f"><span data-ar="توفير صيانة سنوي ($/سنة)" data-en="Annual maintenance saving ($/yr)">توفير صيانة سنوي ($/سنة)</span><input id="maintSave" type="number" step="any" value="100"></label>
+<label class="f"><span data-ar="معدل الخصم (%/سنة)" data-en="Discount rate (%/yr)">معدل الخصم (%/سنة)</span><input id="discount" type="number" step="any" value="5" min="0" max="100"></label>
+<label class="f"><span data-ar="عمر التقييم (سنة)" data-en="Evaluation life (years)">عمر التقييم (سنة)</span><input id="lifeYears" type="number" step="1" value="10" min="1"></label>
+</div>
+<div class="err" id="err5" role="alert"></div>
+<div class="res" id="res5"></div>
+<div class="chartbox"><h3 data-ar="الطاقة السنوية: النظام القديم مقابل الجديد (kWh/سنة)" data-en="Annual energy: old vs new system (kWh/yr)">الطاقة السنوية: النظام القديم مقابل الجديد (kWh/سنة)</h3><canvas class="chart" id="energyChart" role="img" aria-label="Old versus new annual energy bar chart" data-ar-aria="رسم الطاقة السنوية قديم مقابل جديد" data-en-aria="Old versus new annual energy bar chart"></canvas></div>
+</section>
+
+<section class="card" id="outdoor">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 22V6a3 3 0 013-3h6"/><circle cx="17" cy="5" r="2.4"/><path d="M2 22h20M14 12l3-4M18 13l-1-5"/></svg><span data-ar="6 — إنارة الشوارع والطوارئ" data-en="6 — Street &amp; emergency lighting">6 — إنارة الشوارع والطوارئ</span></h2>
+<p class="note" data-ar="شبكة طريق نقطة-بنقطة بين عمودين متجاورين بجانب واحد (x من 0 لتباعد الأعمدة، y عبر عرض الطريق) بشدة ثابتة تدخلها — مبسّط موسوم بلا توزيع فوتومتري. الانتظام U0 = Emin/Eavg وU1 = Emin/Emax. زيادة العتبة TI تقدير مبسّط موسوم من نصوع حجابي تدخله ونصوع طريق تقريبي L ≈ q0·Eavg. الطوارئ: سعة بطارية مطلوبة ومدة من حمل وجهد وكفاءة وعمق تفريغ تدخلها — مبسّط موسوم، ليس تصميم نظام طوارئ معتمداً." data-en="Point-by-point road grid between two adjacent single-side poles (x from 0 to pole spacing, y across road width) at a constant intensity you enter — labelled simplified, no photometric distribution. Uniformity U0 = Emin/Eavg, U1 = Emin/Emax. Threshold increment TI is a labelled simplified estimate from veiling luminance you enter and approximate road luminance L ≈ q0·Eavg. Emergency: required battery capacity and duration from load, voltage, efficiency and depth of discharge you enter — labelled simplified, not a certified emergency-system design.">شبكة طريق نقطة-بنقطة بين عمودين متجاورين بجانب واحد (x من 0 لتباعد الأعمدة، y عبر عرض الطريق) بشدة ثابتة تدخلها — مبسّط موسوم بلا توزيع فوتومتري. الانتظام U0 = Emin/Eavg وU1 = Emin/Emax. زيادة العتبة TI تقدير مبسّط موسوم من نصوع حجابي تدخله ونصوع طريق تقريبي L ≈ q0·Eavg. الطوارئ: سعة بطارية مطلوبة ومدة من حمل وجهد وكفاءة وعمق تفريغ تدخلها — مبسّط موسوم، ليس تصميم نظام طوارئ معتمداً.</p>
+<div class="grid">
+<label class="f"><span data-ar="ارتفاع العمود (m)" data-en="Pole height (m)">ارتفاع العمود (m)</span><input id="poleH" type="number" step="any" value="8" min="0"></label>
+<label class="f"><span data-ar="تباعد الأعمدة (m)" data-en="Pole spacing (m)">تباعد الأعمدة (m)</span><input id="poleSpacing" type="number" step="any" value="30" min="0"></label>
+<label class="f"><span data-ar="عرض الطريق (m)" data-en="Road width (m)">عرض الطريق (m)</span><input id="roadW" type="number" step="any" value="7" min="0"></label>
+<label class="f"><span data-ar="شدة وحدة الشارع I (cd، ثابتة)" data-en="Street luminaire intensity I (cd, constant)">شدة وحدة الشارع I (cd، ثابتة)</span><input id="roadI" type="number" step="any" value="4000" min="0"></label>
+<label class="f"><span data-ar="معامل نصوع الطريق q0 (تقريبي)" data-en="Road luminance coefficient q0 (approx.)">معامل نصوع الطريق q0 (تقريبي)</span><input id="q0" type="number" step="any" value="0.07" min="0"></label>
+<label class="f"><span data-ar="النصوع الحجابي Lv (cd/m²، مدخل)" data-en="Veiling luminance Lv (cd/m², entered)">النصوع الحجابي Lv (cd/m²، مدخل)</span><input id="veiling" type="number" step="any" value="0.05" min="0"></label>
+<label class="f"><span data-ar="عدد وحدات الطوارئ" data-en="Emergency unit count">عدد وحدات الطوارئ</span><input id="emergUnits" type="number" step="1" value="10" min="1"></label>
+<label class="f"><span data-ar="قدرة وحدة الطوارئ (W)" data-en="Emergency unit power (W)">قدرة وحدة الطوارئ (W)</span><input id="emergW" type="number" step="any" value="3" min="0"></label>
+<label class="f"><span data-ar="مدة الطوارئ المطلوبة (ساعة)" data-en="Required emergency duration (h)">مدة الطوارئ المطلوبة (ساعة)</span><input id="emergHours" type="number" step="any" value="3" min="0"></label>
+<label class="f"><span data-ar="جهد البطارية (V)" data-en="Battery voltage (V)">جهد البطارية (V)</span><input id="battV" type="number" step="any" value="12" min="0"></label>
+<label class="f"><span data-ar="سعة البطارية المتوفرة (Ah)" data-en="Available battery capacity (Ah)">سعة البطارية المتوفرة (Ah)</span><input id="battAh" type="number" step="any" value="18" min="0"></label>
+<label class="f"><span data-ar="كفاءة نظام الطوارئ (0–1)" data-en="Emergency system efficiency (0–1)">كفاءة نظام الطوارئ (0–1)</span><input id="battEff" type="number" step="any" value="0.85" min="0" max="1"></label>
+<label class="f"><span data-ar="عمق التفريغ المسموح (0–1)" data-en="Allowed depth of discharge (0–1)">عمق التفريغ المسموح (0–1)</span><input id="dod" type="number" step="any" value="0.8" min="0" max="1"></label>
+</div>
+<div class="err" id="err6" role="alert"></div>
+<div class="res" id="res6"></div>
+<div class="chartbox"><h3 data-ar="إضاءة خط منتصف الطريق بين عمودين (lux مقابل x)" data-en="Road centreline illuminance between two poles (lux vs x)">إضاءة خط منتصف الطريق بين عمودين (lux مقابل x)</h3><canvas class="chart" id="roadChart" role="img" aria-label="Road centreline illuminance chart" data-ar-aria="رسم إضاءة خط منتصف الطريق" data-en-aria="Road centreline illuminance chart"></canvas></div>
+</section>
+
+<section class="card" id="csv">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M4 14h16M9 4v16M15 4v16"/></svg><span data-ar="7 — قياسات إضاءة CSV صارمة" data-en="7 — Strict illuminance survey CSV">7 — قياسات إضاءة CSV صارمة</span></h2>
+<p class="note" data-ar="وضع الشبكة: الترويسة بالضبط x_m,y_m,lux؛ وضع السلسلة الساعية: hour,lux. رفض صارم بأرقام أسطر: ترويسة خاطئة، قيم غير رقمية/صيغ، فراغات زائدة، أسطر فارغة، أعمدة زائدة، تكرار نقطة أو ساعة، قيم خارج الحدود (lux ‏0–200000، x/y ‏±1000 m، ساعة صحيحة 0–23)، أكثر من 5000 صف — بلا تطبيع صامت. النتائج: متوسط/أدنى/أقصى وU0/U1 ونسبة النقاط دون الهدف، أو استقلالية ساعية. العيّنة الافتراضية اصطناعية موسومة." data-en="Grid mode: header exactly x_m,y_m,lux; hourly mode: hour,lux. Strict rejection with line numbers: wrong header, non-numeric/formula cells, stray spaces, blank lines, extra columns, duplicate point or hour, out-of-range values (lux 0–200000, x/y ±1000 m, integer hour 0–23), over 5000 rows — no silent normalization. Results: mean/min/max, U0/U1 and % of points below target, or hourly autonomy. The default sample is labelled synthetic.">وضع الشبكة: الترويسة بالضبط x_m,y_m,lux؛ وضع السلسلة الساعية: hour,lux. رفض صارم بأرقام أسطر: ترويسة خاطئة، قيم غير رقمية/صيغ، فراغات زائدة، أسطر فارغة، أعمدة زائدة، تكرار نقطة أو ساعة، قيم خارج الحدود (lux ‏0–200000، x/y ‏±1000 m، ساعة صحيحة 0–23)، أكثر من 5000 صف — بلا تطبيع صامت. النتائج: متوسط/أدنى/أقصى وU0/U1 ونسبة النقاط دون الهدف، أو استقلالية ساعية. العيّنة الافتراضية اصطناعية موسومة.</p>
+<div class="grid">
+<label class="f"><span data-ar="وضع CSV" data-en="CSV mode">وضع CSV</span><select id="csvMode"><option value="grid" data-ar="شبكة قياس x_m,y_m,lux" data-en="Survey grid x_m,y_m,lux">شبكة قياس x_m,y_m,lux</option><option value="hourly" data-ar="سلسلة ساعية hour,lux" data-en="Hourly series hour,lux">سلسلة ساعية hour,lux</option></select></label>
+<label class="f"><span data-ar="هدف الإضاءة للمقارنة (lux)" data-en="Comparison target (lux)">هدف الإضاءة للمقارنة (lux)</span><input id="csvTarget" type="number" step="any" value="500" min="0"></label>
+</div>
+<label class="f" style="margin-top:12px"><span data-ar="نص CSV (الصق قياساتك أو حمّل ملفاً)" data-en="CSV text (paste your survey or load a file)">نص CSV (الصق قياساتك أو حمّل ملفاً)</span><textarea id="csvText" spellcheck="false"></textarea></label>
+<div class="rowbtns">
+<button class="btn" id="csvAnalyze" type="button" data-ar="تحليل CSV" data-en="Analyze CSV">تحليل CSV</button>
+<button class="btn ghost" id="csvSample" type="button" data-ar="تحميل العيّنة الاصطناعية الموسومة" data-en="Load labelled synthetic sample">تحميل العيّنة الاصطناعية الموسومة</button>
+<button class="btn ghost" id="csvFileBtn" type="button" data-ar="اختيار ملف CSV" data-en="Choose CSV file">اختيار ملف CSV</button>
+<input id="csvFile" type="file" accept=".csv,text/csv" hidden>
+</div>
+<p class="status" id="csvStatus"></p>
+<div class="err" id="err7" role="alert"></div>
+<div class="res" id="res7"></div>
+</section>
+
+<section class="card" id="equations">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h14M5 12h14M5 20h14M8 8h.01M16 16h.01"/></svg><span data-ar="المعادلات والمراجع وحدود النموذج" data-en="Equations, references &amp; model limits">المعادلات والمراجع وحدود النموذج</span></h2>
+<p class="eq"><code>E = Σ I·cosθ/d², cosθ = h/d</code> — <span data-ar="إضاءة نقطة (تربيع عكسي × جيب تمام)، شدة ثابتة مدخلة بلا توزيع IES." data-en="Point illuminance (inverse-square × cosine), entered constant intensity, no IES distribution.">إضاءة نقطة (تربيع عكسي × جيب تمام)، شدة ثابتة مدخلة بلا توزيع IES.</span></p>
+<p class="eq"><code>RCR = 5h(L+W)/(L·W); N = E·A/(Φ·CU·LLF)</code> — <span data-ar="طريقة لومن؛ CU من جدول مبسّط قابل للتحرير، ليس جدول مصنّع." data-en="Lumen method; CU from a simplified editable table, not a manufacturer table.">طريقة لومن؛ CU من جدول مبسّط قابل للتحرير، ليس جدول مصنّع.</span></p>
+<p class="eq"><code>DF = (τ·Aw·θ)/(A·(1−ρ²))</code> — <span data-ar="تقريب BRE لعامل ضوء النهار المتوسط ٪ (θ بالدرجات)، مبسّط موسوم؛ الاستقلالية من ملف اصطناعي موسوم." data-en="BRE average daylight-factor approximation in % (θ in degrees), labelled simplified; autonomy from a labelled synthetic profile.">تقريب BRE لعامل ضوء النهار المتوسط ٪ (θ بالدرجات)، مبسّط موسوم؛ الاستقلالية من ملف اصطناعي موسوم.</span></p>
+<p class="eq"><code>UGR ≈ 8·log10[(0.25/Lb)·Σ Ls²ω/p²]</code> — <span data-ar="تقدير مبسّط موسوم بمدخلات تقريبية؛ ليس حساب UGR معيارياً." data-en="Labelled simplified estimate from approximate inputs; not a standards UGR calculation.">تقدير مبسّط موسوم بمدخلات تقريبية؛ ليس حساب UGR معيارياً.</span></p>
+<p class="eq"><code>LPD = N·P/A; kWh = P_kW·h·d·f_occ·f_day</code> — <span data-ar="طاقة سنوية بعوامل تدخلها؛ NPV-lite مبسّط موسوم." data-en="Annual energy with factors you enter; labelled simplified NPV-lite.">طاقة سنوية بعوامل تدخلها؛ NPV-lite مبسّط موسوم.</span></p>
+<p class="eq"><code>U0 = Emin/Eavg; TI ≈ 65·Lv/Lavg^0.8; Ah = P·t/(V·η·DoD)</code> — <span data-ar="انتظام وزيادة عتبة ٪ مبسّطة موسومة (صيغة TI تقريبية لنصوع طريق حتى نحو 5 cd/m²) وبطارية طوارئ مبسّطة موسومة." data-en="Uniformity, labelled simplified threshold increment in % (TI formula approximate for road luminance up to about 5 cd/m²), labelled simplified emergency battery.">انتظام وزيادة عتبة ٪ مبسّطة موسومة (صيغة TI تقريبية لنصوع طريق حتى نحو 5 cd/m²) وبطارية طوارئ مبسّطة موسومة.</span></p>
+<p class="note" data-ar="مراجع تعليمية: مفاهيم القياس الضوئي وطريقة اللومن وعامل ضوء النهار (تقريب BRE) والوميض والوهج كما تُدرَّس في هندسة الإضاءة الجامعية؛ لا مطابقة لمعيار ولا بيانات مصنّع تُدّعى هنا. التفاصيل في docs/MODEL_NOTES.md وdocs/REFERENCES.md داخل المستودع." data-en="Educational references: photometry, lumen method, daylight factor (BRE approximation), flicker and glare concepts as taught in university lighting engineering; no standards compliance or manufacturer data is claimed here. Details in docs/MODEL_NOTES.md and docs/REFERENCES.md in the repository.">مراجع تعليمية: مفاهيم القياس الضوئي وطريقة اللومن وعامل ضوء النهار (تقريب BRE) والوميض والوهج كما تُدرَّس في هندسة الإضاءة الجامعية؛ لا مطابقة لمعيار ولا بيانات مصنّع تُدّعى هنا. التفاصيل في docs/MODEL_NOTES.md وdocs/REFERENCES.md داخل المستودع.</p>
+</section>
+
+<footer>
+<p><strong data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada / المطور مرتضى">المطور مرتضى / Developer Mortada</strong> · Developer: MURTAZA · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</p>
+<p><span data-ar="تواصل:" data-en="Contact:">تواصل:</span> <a href="https://instagram.com/hd34" target="_blank" rel="noopener">Instagram @hd34</a> · <a href="tel:+17633422732">+17633422732</a> · <a href="tel:+447576061496">+447576061496</a></p>
+<p><a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" target="_blank" rel="noopener" data-ar="المنصة الموحدة للمختبرات" data-en="Unified labs platform">المنصة الموحدة للمختبرات</a> · <a href="https://murtaza-omr.github.io/" target="_blank" rel="noopener" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a> · <a href="https://github.com/Murtaza-omr/lab-lighting-illumination-engineering" target="_blank" rel="noopener" data-ar="المستودع" data-en="Repository">المستودع</a></p>
+<p data-ar="تعليمي فقط — ليس تصميم إضاءة ولا شهادة مطابقة." data-en="Educational only — not a lighting design or compliance certification.">تعليمي فقط — ليس تصميم إضاءة ولا شهادة مطابقة.</p>
+</footer>
+</div>
+
+<button id="sabBtn" type="button" aria-label="Sabouna AI assistant" data-ar-aria="مساعد صابونة AI" data-en-aria="Sabouna AI assistant" aria-expanded="false" aria-controls="sabPanel" aria-haspopup="dialog">
+<span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span><span class="mouth"></span>
+</button>
+<div id="sabPanel" role="dialog" aria-label="Sabouna AI" data-ar-aria="صابونة AI" data-en-aria="Sabouna AI">
+<div id="sabHead"><span data-ar="صابونة AI" data-en="Sabouna AI">صابونة AI</span><button class="btn ghost" id="sabClose" type="button" aria-label="Close" data-ar-aria="إغلاق" data-en-aria="Close">✕</button></div>
+<div id="sabMsgs" aria-live="polite"></div>
+<div class="chips">
+<button class="chip" type="button" data-q-ar="شنو هذا المختبر؟" data-q-en="What is this lab?" data-ar="شنو هذا المختبر؟" data-en="What is this lab?">شنو هذا المختبر؟</button>
+<button class="chip" type="button" data-q-ar="شنو قيم اللوحة الحالية؟" data-q-en="What are the current dashboard values?" data-ar="قيم اللوحة الحالية" data-en="Current dashboard values">قيم اللوحة الحالية</button>
+<button class="chip" type="button" data-q-ar="شلون أستخدم المختبر؟" data-q-en="How do I use this lab?" data-ar="شلون أستخدمه؟" data-en="How do I use it?">شلون أستخدمه؟</button>
+</div>
+<form id="sabForm">
+<input id="sabInput" type="text" autocomplete="off" maxlength="2000" aria-label="Ask Sabouna" data-ar-aria="اسأل صابونة" data-en-aria="Ask Sabouna" data-ar-ph="اسأل صابونة عن المختبر أو قيمك الحالية…" data-en-ph="Ask Sabouna about the lab or your current values…" placeholder="اسأل صابونة عن المختبر أو قيمك الحالية…">
+<button class="btn" id="sabSend" type="submit" data-ar="إرسال" data-en="Send">إرسال</button>
+</form>
+</div>
+<script>
+"use strict";
+var LANG="ar";
+var S={};
+var csvState={rows:null,mode:null,synthetic:false,error:null,statusAr:"",statusEn:""};
+var csvStore={grid:null,hourly:null};
+function $(id){return document.getElementById(id);}
+function L(ar,en){return LANG==="ar"?ar:en;}
+function fin(v){return typeof v==="number"&&isFinite(v);}
+function num(id){var el=$(id);if(!el)return NaN;var v=el.value;if(v===""||v===null)return NaN;return Number(v);}
+var _fmts={};
+function fmt(v,d){if(!fin(v))return "—";if(Math.abs(v)>=1e12)return v.toExponential(2);
+ if(!_fmts[d])_fmts[d]=new Intl.NumberFormat("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+ return _fmts[d].format(v);}
+function fmtSmart(v){if(!fin(v))return "—";var a=Math.abs(v);
+ if(a>0&&a<0.001)return v.toExponential(1);
+ return fmt(v,a>=100?0:a>=10?1:a>=1?2:3);}
+function bad(){return L("مدخلات غير صالحة أو خارج الحدود — صحّح القيم وستظهر النتائج فوراً. لا تُعرض نتائج قديمة.","Invalid or out-of-range inputs — fix the values and results will appear at once. No stale results are shown.");}
+function setErr(id,msg){var el=$(id);if(!el)return;if(msg){el.textContent=msg;el.classList.add("show");}else{el.textContent="";el.classList.remove("show");}}
+function outRows(el,rows){
+ el.innerHTML="";
+ rows.forEach(function(r){
+  var d=document.createElement("div");d.className="out";
+  var k=document.createElement("div");k.className="k";k.textContent=LANG==="ar"?r[0]:r[1];
+  var v=document.createElement("div");v.className="v";v.textContent=fmt(r[2],r[3]);
+  var u=document.createElement("div");u.className="u";u.textContent=Array.isArray(r[4])?(LANG==="ar"?r[4][0]:r[4][1]):(r[4]||"");
+  d.appendChild(k);d.appendChild(v);d.appendChild(u);el.appendChild(d);
+ });
+}
+function logEvent(ar,en){
+ var ul=$("eventLog");if(!ul)return;
+ var li=document.createElement("li");
+ li.textContent=new Date().toLocaleTimeString(LANG==="ar"?"ar-EG":"en-GB")+" — "+(LANG==="ar"?ar:en);
+ ul.insertBefore(li,ul.firstChild);
+ while(ul.children.length>8)ul.removeChild(ul.lastChild);
+}
+function setupCanvas(cv){
+ var dpr=Math.min(1.5,(window.devicePixelRatio||1));
+ var w=cv.clientWidth||600,h=cv.clientHeight||230;
+ if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
+ var ctx=cv.getContext("2d");if(ctx)ctx.setTransform(dpr,0,0,dpr,0,0);
+ return {ctx:ctx,w:w,h:h};
+}
+function drawHeat(grid,nx,ny,positions,roomL,roomW){
+ var cv=$("heatChart");if(!cv)return;var s=setupCanvas(cv),ctx=s.ctx;if(!ctx)return;
+ ctx.clearRect(0,0,s.w,s.h);
+ if(!grid||!grid.length){ctx.fillStyle="#a5c8ea";ctx.font="14px system-ui";ctx.direction="ltr";ctx.textAlign="left";ctx.fillText(L("لا بيانات — صحّح مدخلات القسم 1","No data — fix section 1 inputs"),16,30);return;}
+ var mn=Math.min.apply(null,grid),mx=Math.max.apply(null,grid);
+ var pad=34,availW=s.w-pad*2,availH=s.h-pad*2;
+ var aspect=(roomL>0&&roomW>0)?roomL/roomW:availW/availH;
+ var plotW=Math.min(availW,availH*aspect),plotH=plotW/aspect;
+ if(plotH>availH){plotH=availH;plotW=plotH*aspect;}
+ var ox=pad+(availW-plotW)/2,oy=pad+(availH-plotH)/2;
+ var cw=plotW/nx,ch=plotH/ny;
+ for(var j=0;j<ny;j++)for(var i=0;i<nx;i++){
+  var v=grid[j*nx+i],t=mx>mn?(v-mn)/(mx-mn):0.5;
+  var r=Math.round(10+245*t*t),g=Math.round(30+190*Math.sin(Math.PI*Math.min(1,t+0.15))),b=Math.round(90*(1-t)+20);
+  ctx.fillStyle="rgb("+r+","+g+","+b+")";
+  ctx.fillRect(ox+i*cw,oy+j*ch,Math.ceil(cw),Math.ceil(ch));
+ }
+ ctx.strokeStyle="rgba(232,243,255,.7)";ctx.strokeRect(ox,oy,plotW,plotH);
+ ctx.fillStyle="#fff";ctx.strokeStyle="#111827";ctx.lineWidth=1;
+ positions.forEach(function(p){ctx.beginPath();ctx.arc(ox+p[0]/roomL*plotW,oy+p[1]/roomW*plotH,3,0,7);ctx.fill();ctx.stroke();});
+ var pxIn=num("pointX"),pyIn=num("pointY");
+ if(fin(pxIn)&&fin(pyIn)&&roomL>0&&roomW>0){ctx.strokeStyle="#ef4444";ctx.lineWidth=2;
+  var mxp=ox+pxIn/roomL*plotW,myp=oy+pyIn/roomW*plotH;
+  ctx.beginPath();ctx.moveTo(mxp-6,myp);ctx.lineTo(mxp+6,myp);ctx.moveTo(mxp,myp-6);ctx.lineTo(mxp,myp+6);ctx.stroke();}
+ ctx.fillStyle="#e8f3ff";ctx.font="12px system-ui";ctx.direction="ltr";ctx.textAlign="left";
+ ctx.fillText(L("أدنى ","min ")+fmtSmart(mn)+" lux",pad,s.h-10);
+ ctx.textAlign="right";ctx.fillText(L("أقصى ","max ")+fmtSmart(mx)+" lux",s.w-pad,s.h-10);ctx.textAlign="left";
+}
+function drawLine(id,pts,target,xLabel){
+ var cv=$(id);if(!cv)return;var s=setupCanvas(cv),ctx=s.ctx;if(!ctx)return;
+ ctx.clearRect(0,0,s.w,s.h);
+ if(!pts||pts.length<2){ctx.fillStyle="#a5c8ea";ctx.font="14px system-ui";ctx.direction="ltr";ctx.textAlign="left";ctx.fillText(L("لا بيانات صالحة للرسم","No valid data to chart"),16,30);return;}
+ var xs=pts.map(function(p){return p[0];}),ys=pts.map(function(p){return p[1];});
+ if(fin(target))ys.push(target);
+ var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),yMax=Math.max.apply(null,ys),y1=yMax*1.12||1;
+ var pad=42,W=s.w-pad*1.4,H=s.h-pad*1.5;
+ function X(x){return pad+(x-x0)/((x1-x0)||1)*W;}
+ function Y(y){return 14+H-(y/y1)*H;}
+ ctx.strokeStyle="rgba(125,211,252,.45)";ctx.lineWidth=1;
+ ctx.beginPath();ctx.moveTo(pad,14);ctx.lineTo(pad,14+H);ctx.lineTo(pad+W,14+H);ctx.stroke();
+ if(fin(target)){ctx.strokeStyle="#fbbf24";ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(pad,Y(target));ctx.lineTo(pad+W,Y(target));ctx.stroke();ctx.setLineDash([]);}
+ ctx.strokeStyle="#34d399";ctx.lineWidth=2.5;ctx.beginPath();
+ pts.forEach(function(p,i){if(i===0)ctx.moveTo(X(p[0]),Y(p[1]));else ctx.lineTo(X(p[0]),Y(p[1]));});
+ ctx.stroke();
+ ctx.fillStyle="#7dd3fc";ctx.font="12px system-ui";ctx.direction="ltr";ctx.textAlign="left";
+ ctx.fillText(fmtSmart(yMax),4,24);
+ ctx.fillText(fmt(x0,0)+" "+xLabel,pad,s.h-8);
+ ctx.textAlign="right";ctx.fillText(fmt(x1,0)+" "+xLabel,pad+W,s.h-8);ctx.textAlign="left";
+}
+function drawBars(id,labels,values){
+ var cv=$(id);if(!cv)return;var s=setupCanvas(cv),ctx=s.ctx;if(!ctx)return;
+ ctx.clearRect(0,0,s.w,s.h);
+ if(!values||values.some(function(v){return !fin(v);})){ctx.fillStyle="#a5c8ea";ctx.font="14px system-ui";ctx.direction="ltr";ctx.textAlign="left";ctx.fillText(L("لا بيانات صالحة للرسم","No valid data to chart"),16,30);return;}
+ var mx=Math.max.apply(null,values)*1.15||1,pad=42,W=s.w-pad*2,H=s.h-70;
+ var cols=["#a78bfa","#34d399"];
+ values.forEach(function(v,i){
+  var bw=W/values.length*0.5,x=pad+W/values.length*i+(W/values.length-bw)/2,h=v/mx*H;
+  ctx.fillStyle=cols[i%2];ctx.fillRect(x,16+H-h,bw,h);
+  ctx.fillStyle="#e8f3ff";ctx.font="bold 14px system-ui";ctx.direction="ltr";ctx.textAlign="center";
+  ctx.fillText(fmtSmart(v),x+bw/2,10+H-h);
+  ctx.font="13px system-ui";ctx.fillText(labels[i],x+bw/2,s.h-14);
+ });
+ ctx.textAlign="left";
+}
+function pointE(x,y,positions,I,h){
+ var sum=0;
+ for(var i=0;i<positions.length;i++){
+  var dx=x-positions[i][0],dy=y-positions[i][1];
+  var d2=h*h+dx*dx+dy*dy;
+  sum+=I*h/(d2*Math.sqrt(d2));
+ }
+ return sum;
+}
+function compute(){
+ /* ---- 1 Photometry ---- */
+ var roomL=num("roomL"),roomW=num("roomW"),mountH=num("mountH"),rows=num("rows"),cols=num("cols"),
+ intensity=num("intensity"),flux=num("flux"),lumPower=num("lumPower"),sourceArea=num("sourceArea"),
+ reflectance=num("reflectance"),pointX=num("pointX"),pointY=num("pointY");
+ var ok1=fin(roomL)&&roomL>=0.1&&roomL<=500&&fin(roomW)&&roomW>=0.1&&roomW<=500&&
+  fin(mountH)&&mountH>=0.1&&mountH<=50&&Number.isInteger(rows)&&rows>=1&&rows<=50&&
+  Number.isInteger(cols)&&cols>=1&&cols<=50&&rows*cols<=400&&
+  fin(intensity)&&intensity>=0&&intensity<=1e6&&fin(flux)&&flux>=0.1&&flux<=1e6&&
+  fin(lumPower)&&lumPower>=0.1&&lumPower<=10000&&fin(sourceArea)&&sourceArea>=0.0001&&sourceArea<=100&&
+  fin(reflectance)&&reflectance>=0&&reflectance<=1&&
+  fin(pointX)&&pointX>=0&&pointX<=roomL&&fin(pointY)&&pointY>=0&&pointY<=roomW;
+ var positions=[],grid=null;
+ if(ok1){
+  for(var r=0;r<rows;r++)for(var c=0;c<cols;c++)positions.push([(c+0.5)*roomL/cols,(r+0.5)*roomW/rows]);
+  grid=[];
+  for(var j=0;j<12;j++)for(var i=0;i<20;i++)grid.push(pointE((i+0.5)*roomL/20,(j+0.5)*roomW/12,positions,intensity,mountH));
+  S.area=roomL*roomW;S.pointE=pointE(pointX,pointY,positions,intensity,mountH);
+  S.gridAvg=grid.reduce(function(a,b){return a+b;},0)/grid.length;
+  S.gridMin=Math.min.apply(null,grid);S.gridMax=Math.max.apply(null,grid);
+  S.gridU0=S.gridAvg>0?S.gridMin/S.gridAvg:null;
+  S.efficacy=flux/lumPower;S.luminance=intensity/sourceArea;
+  S.exitance=reflectance*S.gridAvg;S.layoutN=rows*cols;
+  S.totalFlux=S.layoutN*flux;S.layoutPower=S.layoutN*lumPower;
+  setErr("err1",null);
+  outRows($("res1"),[
+   ["إضاءة نقطة الحساب","Calculation-point illuminance",S.pointE,1,"lux"],
+   ["متوسط شبكة مستوى العمل","Workplane grid average",S.gridAvg,1,"lux"],
+   ["أدنى الشبكة","Grid minimum",S.gridMin,1,"lux"],
+   ["أقصى الشبكة","Grid maximum",S.gridMax,1,"lux"],
+   ["انتظام الشبكة U0 = Emin/Eavg","Grid uniformity U0 = Emin/Eavg",S.gridU0,3,""],
+   ["فعالية الوحدة Φ/P","Luminaire efficacy Φ/P",S.efficacy,1,"lm/W"],
+   ["نصوع المصدر التقريبي I/A","Approx. source luminance I/A",S.luminance,0,"cd/m²"],
+   ["المخرجية المنعكسة ρ·Eavg","Reflected exitance ρ·Eavg",S.exitance,1,"lm/m²"],
+   ["تدفق الترتيب الكلي","Layout total flux",S.totalFlux,0,"lm"],
+   ["قدرة الترتيب الكلية","Layout total power",S.layoutPower,0,"W"]
+  ]);
+ }else{
+  ["area","pointE","gridAvg","gridMin","gridMax","gridU0","efficacy","luminance","exitance","layoutN","totalFlux","layoutPower"].forEach(function(k){S[k]=null;});
+  setErr("err1",bad());
+  outRows($("res1"),[["متوسط شبكة مستوى العمل","Workplane grid average",null,1,"lux"]]);
+ }
+ drawHeat(grid,20,12,positions,roomL,roomW);
+ /* ---- 2 Lumen method ---- */
+ var ceilH=num("ceilH"),workH=num("workH"),susp=num("susp"),targetE=num("targetE"),llf=num("llf"),
+ installedN=num("installedN"),spacingCrit=num("spacingCrit");
+ var cus=[num("cu1"),num("cu2"),num("cu3"),num("cu4"),num("cu5")];
+ var cavity=ceilH-workH-susp;
+ var roomOk=fin(roomL)&&roomL>=0.1&&roomL<=500&&fin(roomW)&&roomW>=0.1&&roomW<=500;
+ var ok2=roomOk&&fin(flux)&&flux>=0.1&&flux<=1e6&&fin(ceilH)&&ceilH>=0.5&&ceilH<=50&&fin(workH)&&workH>=0&&workH<ceilH&&
+  fin(susp)&&susp>=0&&susp<=10&&fin(cavity)&&cavity>=0.1&&
+  fin(targetE)&&targetE>=1&&targetE<=100000&&fin(llf)&&llf>=0.01&&llf<=1&&
+  Number.isInteger(installedN)&&installedN>=1&&installedN<=10000&&
+  fin(spacingCrit)&&spacingCrit>=0.1&&spacingCrit<=5&&
+  cus.every(function(v){return fin(v)&&v>=0.01&&v<=1;})&&
+  cus[0]>=cus[1]&&cus[1]>=cus[2]&&cus[2]>=cus[3]&&cus[3]>=cus[4];
+ if(ok2){
+  S.rcr=5*cavity*(roomL+roomW)/(roomL*roomW);
+  var cuCapped=S.rcr<1||S.rcr>5;
+  if(S.rcr<=1)S.cu=cus[0];
+  else if(S.rcr>=5)S.cu=cus[4];
+  else{var idx=Math.floor(S.rcr)-1,fr=S.rcr-Math.floor(S.rcr);S.cu=cus[idx]+(cus[idx+1]-cus[idx])*fr;}
+  S.area=roomL*roomW;S.nReqExact=targetE*S.area/(flux*S.cu*llf);
+  S.nReq=Math.ceil(S.nReqExact);
+  S.achievedE=installedN*flux*S.cu*llf/S.area;
+  S.spacing=Math.sqrt(S.area/installedN);
+  S.spacingRatio=S.spacing/cavity;
+  S.maxSpacing=spacingCrit*cavity;
+  setErr("err2",null);
+  outRows($("res2"),[
+   ["ارتفاع التجويف h","Cavity height h",cavity,2,"m"],
+   ["نسبة تجويف الغرفة RCR","Room cavity ratio RCR",S.rcr,3,""],
+   ["معامل الاستخدام CU (جدول مبسّط)","Coefficient of utilization CU (simplified table)",S.cu,3,""],
+   ["العدد المطلوب الدقيق","Exact luminaires required",S.nReqExact,2,""],
+   ["العدد المطلوب (مقرّب لأعلى)","Luminaires required (rounded up)",S.nReq,0,""],
+   ["الإضاءة المحققة بالعدد المركّب","Achieved illuminance, installed count",S.achievedE,1,"lux"],
+   ["تباعد تقريبي √(A/N)","Approx. spacing √(A/N)",S.spacing,2,"m"],
+   ["نسبة التباعد S/h","Spacing ratio S/h",S.spacingRatio,2,""],
+   ["أقصى تباعد بالمعيار المدخل","Maximum spacing by entered criterion",S.maxSpacing,2,"m"]
+  ]);
+  $("status2").textContent=(S.spacingRatio<=spacingCrit
+   ?L("فحص التباعد التقريبي: ضمن المعيار المدخل.","Approx. spacing check: within the entered criterion.")
+   :L("فحص التباعد التقريبي: يتجاوز المعيار المدخل — زد العدد أو راجع التوزيع.","Approx. spacing check: exceeds the entered criterion — add luminaires or revise layout."))
+   +(cuCapped?L(" تنبيه: RCR خارج 1–5 فثُبّت CU عند طرف الجدول المبسّط."," Note: RCR outside 1–5, so CU is capped at the simplified table end."):"");
+ }else{
+  ["rcr","cu","nReqExact","nReq","achievedE","spacing","spacingRatio","maxSpacing"].forEach(function(k){S[k]=null;});
+  setErr("err2",bad());outRows($("res2"),[["العدد المطلوب","Luminaires required",null,0,""]]);
+  $("status2").textContent="";
+ }
+ /* ---- 3 Daylight ---- */
+ var windowArea=num("windowArea"),trans=num("transmittance"),skyAngle=num("skyAngle"),avgRefl=num("avgRefl"),
+ extLux=num("extLux"),peakExt=num("peakExt"),occStart=num("occStart"),occEnd=num("occEnd"),
+ dayTarget=num("dayTarget"),controlEff=num("controlEff");
+ var facade=roomOk&&fin(ceilH)?roomL*ceilH:NaN;
+ var ok3=roomOk&&fin(ceilH)&&ceilH>=0.5&&ceilH<=50&&fin(windowArea)&&windowArea>=0&&windowArea<=facade&&
+  fin(trans)&&trans>=0&&trans<=1&&fin(skyAngle)&&skyAngle>=0&&skyAngle<=90&&
+  fin(avgRefl)&&avgRefl>=0&&avgRefl<=0.95&&fin(extLux)&&extLux>=0&&extLux<=200000&&
+  fin(peakExt)&&peakExt>=0&&peakExt<=200000&&fin(occStart)&&occStart>=0&&occStart<24&&
+  fin(occEnd)&&occEnd>occStart&&occEnd<=24&&fin(dayTarget)&&dayTarget>0&&dayTarget<=100000&&
+  fin(controlEff)&&controlEff>=0&&controlEff<=1;
+ var dayPts=null;
+ if(ok3){
+  var surf=2*roomL*roomW+2*(roomL+roomW)*ceilH;
+  S.wwr=facade>0?100*windowArea/facade:null;
+  S.df=trans*windowArea*skyAngle/(surf*(1-avgRefl*avgRefl));
+  S.dayLux=S.df/100*extLux;
+  S.electricNeeded=Math.max(0,dayTarget-S.dayLux);
+  function extAt(h){return (h>6&&h<18)?peakExt*Math.sin(Math.PI*(h-6)/12):0;}
+  var steps=2000,sum=0,above=0,capped=0;
+  for(var k=0;k<steps;k++){
+   var hh=occStart+(k+0.5)*(occEnd-occStart)/steps;
+   var interior=S.df/100*extAt(hh);sum+=interior;if(interior>=dayTarget)above++;
+   capped+=Math.min(1,interior/dayTarget);
+  }
+  S.dayAvg=sum/steps;S.autonomy=100*above/steps;
+  S.daySavings=100*(capped/steps)*controlEff;
+  dayPts=[];for(var h2=6;h2<=18.001;h2+=0.25)dayPts.push([h2,S.df/100*extAt(h2)]);
+  setErr("err3",null);
+  outRows($("res3"),[
+   ["نسبة النافذة للجدار WWR","Window-to-wall ratio WWR",S.wwr,1,"%"],
+   ["عامل ضوء النهار DF (تقريب BRE مبسّط)","Daylight factor DF (simplified BRE approx.)",S.df,2,"%"],
+   ["ضوء نهار داخلي عند الإضاءة الخارجية المدخلة","Interior daylight at entered exterior lux",S.dayLux,0,"lux"],
+   ["إضاءة كهربائية ما تزال لازمة للهدف","Electric light still needed for target",S.electricNeeded,0,"lux"],
+   ["متوسط ضوء النهار بساعات الإشغال (ملف اصطناعي موسوم)","Mean occupied daylight (labelled synthetic profile)",S.dayAvg,0,"lux"],
+   ["استقلالية ضوء نهار مبسّطة (ملف اصطناعي موسوم)","Daylight autonomy-lite (labelled synthetic profile)",S.autonomy,1,"%"],
+   ["توفير تعتيم تقديري (مبسّط موسوم)","Estimated dimming saving (labelled simplified)",S.daySavings,1,"%"]
+  ]);
+  $("status3").textContent=S.df>15?L("تنبيه: DF فوق 15٪ — تقريب BRE المبسّط غير موثوق عند هذه القيم (انعكاسية/نافذة كبيرة)؛ لا تعتمد الرقم.","Warning: DF above 15% — the simplified BRE approximation is unreliable at these values (high reflectance/large window); do not rely on the number."):"";
+ }else{
+  ["wwr","df","dayLux","electricNeeded","dayAvg","autonomy","daySavings"].forEach(function(k){S[k]=null;});
+  $("status3").textContent="";
+  setErr("err3",bad());outRows($("res3"),[["عامل ضوء النهار DF","Daylight factor DF",null,2,"%"]]);
+ }
+ drawLine("dayChart",dayPts,ok3?dayTarget:null,"h");
+ /* ---- 4 Color & quality ---- */
+ var cct=num("cct"),cri=num("cri"),cctB=num("cctB"),criB=num("criB"),imax=num("imax"),imin=num("imin"),
+ waveform=$("waveform")?$("waveform").value:"sine",bgLum=num("bgLum"),srcLum=num("srcLum"),
+ solidAngle=num("solidAngle"),posIndex=num("posIndex"),glareN=num("glareN");
+ var ok4=fin(cct)&&cct>=1000&&cct<=20000&&fin(cri)&&cri>=0&&cri<=100&&
+  fin(cctB)&&cctB>=1000&&cctB<=20000&&fin(criB)&&criB>=0&&criB<=100&&
+  fin(imax)&&imax>0&&imax<=1e6&&fin(imin)&&imin>=0&&imin<=imax&&
+  fin(bgLum)&&bgLum>=0.1&&bgLum<=1e6&&fin(srcLum)&&srcLum>=0&&srcLum<=1e7&&
+  fin(solidAngle)&&solidAngle>=0.0001&&solidAngle<=1&&fin(posIndex)&&posIndex>=1&&posIndex<=10&&
+  Number.isInteger(glareN)&&glareN>=1&&glareN<=10000;
+ if(ok4){
+  S.cct=cct;S.cri=cri;
+  if(cct>=2200&&cct<=6500){
+   var t=1000/cct;
+   S.chromX=cct<=4000?(-0.2661239*t*t*t-0.2343589*t*t+0.8776956*t+0.179910)
+                     :(-3.0258469*t*t*t+2.1070379*t*t+0.2226347*t+0.240390);
+   var x=S.chromX;
+   S.chromY=-0.9549476*x*x*x-1.37418593*x*x+2.09137015*x-0.16748867;
+  }else{S.chromX=null;S.chromY=null;}
+  S.criDiff=cri-criB;S.cctDiff=cct-cctB;
+  S.flickerPct=100*(imax-imin)/(imax+imin);
+  var m=(imax-imin)/(imax+imin),aboveArea=0,stepsF=1440;
+  for(var fi=0;fi<stepsF;fi++){
+   var ph=fi/stepsF,wv;
+   if(waveform==="square")wv=ph<0.5?1:-1;
+   else if(waveform==="triangle")wv=2*Math.abs(2*ph-1)-1;
+   else wv=Math.sin(2*Math.PI*ph);
+   aboveArea+=Math.max(0,m*wv)/stepsF;
+  }
+  S.flickerIndex=aboveArea;
+  var ugrArg=(0.25/bgLum)*glareN*srcLum*srcLum*solidAngle/(posIndex*posIndex);
+  S.ugr=ugrArg>0?8*Math.log10(ugrArg):null;
+  setErr("err4",null);
+  outRows($("res4"),[
+   ["إحداثي لوني x (تقريب بلانكيان مبسّط)","Chromaticity x (simplified Planckian approx.)",S.chromX,4,""],
+   ["إحداثي لوني y (تقريب بلانكيان مبسّط)","Chromaticity y (simplified Planckian approx.)",S.chromY,4,""],
+   ["فرق CRI ‏(A−B، قيم مدخلة)","CRI difference (A−B, entered values)",S.criDiff,0,""],
+   ["فرق CCT ‏(A−B)","CCT difference (A−B)",S.cctDiff,0,"K"],
+   ["نسبة الوميض","Flicker percent",S.flickerPct,1,"%"],
+   ["مؤشر الوميض (شكل الموجة المختار)","Flicker index (chosen waveform)",S.flickerIndex,3,""],
+   ["تقدير UGR مبسّط موسوم — ليس حساباً معيارياً","Labelled simplified UGR estimate — not a standards calculation",S.ugr,1,""]
+  ]);
+  var notes4=[];
+  if(S.chromX===null)notes4.push(L("الإحداثيات اللونية تظهر فقط بين 2200–6500 K.","Chromaticity is shown only between 2200–6500 K."));
+  if(S.ugr===null)notes4.push(L("تقدير UGR غير معرّف عند نصوع مصدر صفر.","The UGR estimate is undefined at zero source luminance."));
+  else if(S.ugr<10||S.ugr>28)notes4.push(L("تقدير UGR خارج النطاق المعتاد تقريباً 10–28 — راجع المدخلات.","The UGR estimate is outside the usual roughly 10–28 range — check the inputs."));
+  $("status4").textContent=notes4.join(" ");
+ }else{
+  ["cct","cri","chromX","chromY","criDiff","cctDiff","flickerPct","flickerIndex","ugr"].forEach(function(k){S[k]=null;});
+  $("status4").textContent="";
+  setErr("err4",bad());outRows($("res4"),[["نسبة الوميض","Flicker percent",null,1,"%"]]);
+ }
+ /* ---- 5 Energy ---- */
+ var hoursDay=num("hoursDay"),daysYear=num("daysYear"),occFactor=num("occFactor"),dayFactor=num("dayFactor"),
+ tariff=num("tariff"),co2Factor=num("co2Factor"),oldPower=num("oldPower"),oldN=num("oldN"),
+ capex=num("capex"),maintSave=num("maintSave"),discount=num("discount"),lifeYears=num("lifeYears");
+ var ok5=roomOk&&fin(lumPower)&&lumPower>=0.1&&lumPower<=10000&&Number.isInteger(installedN)&&installedN>=1&&installedN<=10000&&
+  fin(hoursDay)&&hoursDay>=0&&hoursDay<=24&&fin(daysYear)&&daysYear>=0&&daysYear<=366&&
+  fin(occFactor)&&occFactor>=0&&occFactor<=1&&fin(dayFactor)&&dayFactor>=0&&dayFactor<=1&&
+  fin(tariff)&&tariff>=0&&tariff<=100&&fin(co2Factor)&&co2Factor>=0&&co2Factor<=10&&
+  fin(oldPower)&&oldPower>0&&oldPower<=10000&&Number.isInteger(oldN)&&oldN>=1&&oldN<=10000&&
+  fin(capex)&&capex>=0&&capex<=1e9&&fin(maintSave)&&maintSave>=-1e6&&maintSave<=1e6&&
+  fin(discount)&&discount>=0&&discount<=100&&Number.isInteger(lifeYears)&&lifeYears>=1&&lifeYears<=50;
+ if(ok5){
+  var sched=hoursDay*daysYear*occFactor*dayFactor;
+  S.installedKw=installedN*lumPower/1000;
+  S.area=roomL*roomW;S.lpd=installedN*lumPower/S.area;
+  S.annualKwh=S.installedKw*sched;
+  S.annualCost=S.annualKwh*tariff;
+  S.annualCo2=S.annualKwh*co2Factor;
+  S.oldKwh=oldN*oldPower/1000*sched;
+  S.savingKwh=S.oldKwh-S.annualKwh;
+  S.savingMoney=S.savingKwh*tariff+maintSave;
+  S.payback=S.savingMoney>0?capex/S.savingMoney:null;
+  var rd=discount/100;
+  var annuity=rd>0?(-Math.expm1(-lifeYears*Math.log1p(rd)))/rd:lifeYears;
+  S.npv=-capex+S.savingMoney*annuity;
+  setErr("err5",null);
+  outRows($("res5"),[
+   ["القدرة المركّبة","Installed power",S.installedKw,3,"kW"],
+   ["كثافة قدرة الإضاءة LPD","Lighting power density LPD",S.lpd,2,"W/m²"],
+   ["طاقة سنوية (نظام جديد)","Annual energy (new system)",S.annualKwh,1,["kWh/سنة","kWh/yr"]],
+   ["كلفة سنوية (بتعريفتك المدخلة)","Annual cost (your entered tariff)",S.annualCost,2,["$/سنة","$/yr"]],
+   ["انبعاثات سنوية (بعاملك المدخل)","Annual emissions (your entered factor)",S.annualCo2,1,["kgCO₂/سنة","kgCO₂/yr"]],
+   ["طاقة سنوية (نظام قديم)","Annual energy (old system)",S.oldKwh,1,["kWh/سنة","kWh/yr"]],
+   ["توفير طاقة سنوي","Annual energy saving",S.savingKwh,1,["kWh/سنة","kWh/yr"]],
+   ["توفير مالي سنوي شامل الصيانة","Annual money saving incl. maintenance",S.savingMoney,2,["$/سنة","$/yr"]],
+   ["استرداد بسيط","Simple payback",S.payback,2,["سنة","yr"]],
+   ["NPV-lite مبسّط موسوم","Labelled simplified NPV-lite",S.npv,2,"$"]
+  ]);
+ }else{
+  ["installedKw","lpd","annualKwh","annualCost","annualCo2","oldKwh","savingKwh","savingMoney","payback","npv"].forEach(function(k){S[k]=null;});
+  setErr("err5",bad());outRows($("res5"),[["طاقة سنوية","Annual energy",null,1,["kWh/سنة","kWh/yr"]]]);
+ }
+ drawBars("energyChart",[L("قديم","Old"),L("جديد","New")],[S.oldKwh,S.annualKwh]);
+ /* ---- 6 Outdoor & emergency ---- */
+ var poleH=num("poleH"),poleSpacing=num("poleSpacing"),roadW=num("roadW"),roadI=num("roadI"),
+ q0=num("q0"),veiling=num("veiling"),emergUnits=num("emergUnits"),emergW=num("emergW"),
+ emergHours=num("emergHours"),battV=num("battV"),battAh=num("battAh"),battEff=num("battEff"),dod=num("dod");
+ var ok6=fin(poleH)&&poleH>=0.5&&poleH<=50&&fin(poleSpacing)&&poleSpacing>=1&&poleSpacing<=200&&
+  fin(roadW)&&roadW>=1&&roadW<=50&&fin(roadI)&&roadI>=0&&roadI<=1e6&&
+  fin(q0)&&q0>=0&&q0<=1&&fin(veiling)&&veiling>=0&&veiling<=100&&
+  Number.isInteger(emergUnits)&&emergUnits>=1&&emergUnits<=10000&&
+  fin(emergW)&&emergW>=0.01&&emergW<=1000&&fin(emergHours)&&emergHours>0&&emergHours<=100&&
+  fin(battV)&&battV>=0.1&&battV<=1000&&fin(battAh)&&battAh>=0&&battAh<=1e6&&
+  fin(battEff)&&battEff>=0.01&&battEff<=1&&fin(dod)&&dod>=0.01&&dod<=1;
+ var roadPts=null;
+ if(ok6){
+  var poles=[[0,0],[poleSpacing,0]],vals=[];
+  for(var ry=0;ry<15;ry++)for(var rx=0;rx<61;rx++)
+   vals.push(pointE(rx*poleSpacing/60,ry*roadW/14,poles,roadI,poleH));
+  S.roadAvg=vals.reduce(function(a,b){return a+b;},0)/vals.length;
+  S.roadMin=Math.min.apply(null,vals);S.roadMax=Math.max.apply(null,vals);
+  S.roadU0=S.roadAvg>0?S.roadMin/S.roadAvg:null;
+  S.roadU1=S.roadMax>0?S.roadMin/S.roadMax:null;
+  S.roadLum=q0*S.roadAvg;
+  S.ti=S.roadLum>0?65*veiling/Math.pow(S.roadLum,0.8):null;
+  S.emergLoad=emergUnits*emergW;
+  S.reqAh=S.emergLoad*emergHours/(battV*battEff*dod);
+  S.emergDuration=battAh*battV*battEff*dod/S.emergLoad;
+  roadPts=[];for(var rp=0;rp<=60;rp++)roadPts.push([rp*poleSpacing/60,pointE(rp*poleSpacing/60,roadW/2,poles,roadI,poleH)]);
+  setErr("err6",null);
+  outRows($("res6"),[
+   ["متوسط إضاءة الطريق","Road average illuminance",S.roadAvg,2,"lux"],
+   ["أدنى إضاءة الطريق","Road minimum illuminance",S.roadMin,2,"lux"],
+   ["أقصى إضاءة الطريق","Road maximum illuminance",S.roadMax,2,"lux"],
+   ["انتظام الطريق U0 = Emin/Eavg","Road uniformity U0 = Emin/Eavg",S.roadU0,3,""],
+   ["انتظام الطريق U1 = Emin/Emax","Road uniformity U1 = Emin/Emax",S.roadU1,3,""],
+   ["نصوع طريق تقريبي q0·Eavg","Approx. road luminance q0·Eavg",S.roadLum,3,"cd/m²"],
+   ["زيادة عتبة TI مبسّطة موسومة","Labelled simplified threshold increment TI",S.ti,2,"%"],
+   ["حمل الطوارئ الكلي","Total emergency load",S.emergLoad,1,"W"],
+   ["سعة بطارية مطلوبة (مبسّط موسوم)","Required battery capacity (labelled simplified)",S.reqAh,2,"Ah"],
+   ["مدة البطارية المتوفرة (مبسّط موسوم)","Available-battery duration (labelled simplified)",S.emergDuration,2,["ساعة","h"]]
+  ]);
+ }else{
+  ["roadAvg","roadMin","roadMax","roadU0","roadU1","roadLum","ti","emergLoad","reqAh","emergDuration"].forEach(function(k){S[k]=null;});
+  setErr("err6",bad());outRows($("res6"),[["متوسط إضاءة الطريق","Road average illuminance",null,2,"lux"]]);
+ }
+ drawLine("roadChart",roadPts,null,"m");
+ /* ---- 7 CSV stats (from parsed rows) ---- */
+ renderCsvStats();
+ /* ---- Dashboard: 14 KPIs ---- */
+ var kpis=[
+  ["إضاءة نقطة الحساب","Calculation-point E",S.pointE,0,"lux"],
+  ["متوسط شبكة مستوى العمل","Workplane grid average",S.gridAvg,0,"lux"],
+  ["انتظام الشبكة U0","Grid uniformity U0",S.gridU0,2,""],
+  ["وحدات مطلوبة (لومن، CU مبسّط)","Luminaires required (lumen, simplified CU)",S.nReq,0,""],
+  ["إضاءة محققة مركّبة (CU مبسّط)","Achieved installed E (simplified CU)",S.achievedE,0,"lux"],
+  ["عامل ضوء النهار DF (BRE مبسّط)","Daylight factor DF (simplified BRE)",S.df,2,"%"],
+  ["استقلالية ضوء نهار مبسّطة (ملف اصطناعي)","Daylight autonomy-lite (synthetic profile)",S.autonomy,0,"%"],
+  ["نسبة الوميض","Flicker percent",S.flickerPct,0,"%"],
+  ["تقدير UGR مبسّط موسوم","Simplified UGR estimate",S.ugr,1,""],
+  ["كثافة قدرة الإضاءة LPD","Lighting power density",S.lpd,1,"W/m²"],
+  ["طاقة سنوية","Annual energy",S.annualKwh,0,["kWh/سنة","kWh/yr"]],
+  ["كلفة سنوية (بتعريفة مدخلة)","Annual cost (entered tariff)",S.annualCost,0,["$/سنة","$/yr"]],
+  ["انتظام الطريق U0","Road uniformity U0",S.roadU0,2,""],
+  ["متوسط قياسات CSV (المصدر بالقسم 7)","CSV survey average (source in §7)",S.csvAvg,0,"lux"]
+ ];
+ var box=$("kpis");box.innerHTML="";
+ kpis.forEach(function(r){
+  var d=document.createElement("div");d.className="kpi";
+  var k=document.createElement("div");k.className="k";k.textContent=LANG==="ar"?r[0]:r[1];
+  var v=document.createElement("div");v.className="v";v.textContent=fmt(r[2],r[3]);
+  var u=document.createElement("div");u.className="u";u.textContent=Array.isArray(r[4])?(LANG==="ar"?r[4][0]:r[4][1]):r[4];
+  d.appendChild(k);d.appendChild(v);d.appendChild(u);box.appendChild(d);
+ });
+}
+</script>
+<script>
+"use strict";
+/* ---------- Strict CSV ---------- */
+var SAMPLE_GRID="x_m,y_m,lux\n1,1,482\n3,1,521\n5,1,548\n7,1,516\n9,1,471\n1,3,503\n3,3,557\n5,3,574\n7,3,549\n9,3,498\n1,5,466\n3,5,512\n5,5,536\n7,5,505\n9,5,459";
+var SAMPLE_HOURLY="hour,lux\n8,210\n9,340\n10,470\n11,590\n12,660\n13,640\n14,560\n15,450\n16,320\n17,180";
+function csvError(line,ar,en){var e=new Error(en);e.line=line;e.ar=ar;e.en=en;return e;}
+function parseCsvLine(line,lineNo){
+ var fields=[],cur="",inQ=false,afterQuote=false;
+ for(var i=0;i<line.length;i++){
+  var ch=line[i];
+  if(inQ){
+   if(ch==='"'){if(line[i+1]==='"'){cur+='"';i++;}else{inQ=false;afterQuote=true;}}
+   else cur+=ch;
+  }else if(afterQuote){
+   if(ch===","){fields.push(cur);cur="";afterQuote=false;}
+   else throw csvError(lineNo,"حروف بعد علامة اقتباس مغلقة مرفوضة","Characters after a closing quote are rejected");
+  }else if(ch==='"'&&cur===""){inQ=true;}
+  else if(ch===","){fields.push(cur);cur="";}
+  else cur+=ch;
+ }
+ if(inQ)throw csvError(lineNo,"علامة اقتباس غير مغلقة","Unclosed quote");
+ fields.push(cur);
+ return fields;
+}
+var NUM_RE=/^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?$/;
+function strictNum(field,lineNo){
+ var shown=field.length>40?field.slice(0,40)+"…":field;
+ if(field!==field.trim()||field==="")
+  throw csvError(lineNo,"حقل فارغ أو بفراغات زائدة: «"+shown+"»","Empty field or stray spaces: '"+shown+"'");
+ if(!NUM_RE.test(field))
+  throw csvError(lineNo,"قيمة غير رقمية أو صيغة مرفوضة: «"+shown+"»","Non-numeric or formula cell rejected: '"+shown+"'");
+ var v=Number(field);
+ if(!isFinite(v))throw csvError(lineNo,"قيمة غير منتهية","Non-finite value");
+ if(v===0&&/[1-9]/.test(field.split(/[eE]/)[0]))
+  throw csvError(lineNo,"قيمة متناهية الصغر تنهار لصفر مرفوضة: «"+shown+"»","Underflow-to-zero value rejected: '"+shown+"'");
+ return v;
+}
+function parseCsv(text,mode){
+ if(typeof text!=="string")throw csvError(1,"لا نص","No text");
+ if(mode!=="grid"&&mode!=="hourly")throw csvError(1,"وضع CSV غير معروف","Unknown CSV mode");
+ if(text.length>2*1024*1024)throw csvError(1,"النص أكبر من 2 MB","Text larger than 2 MB");
+ if(text.charCodeAt(0)===0xFEFF)text=text.slice(1);
+ var lines=text.split("\n");
+ if(lines.length&&lines[lines.length-1]==="")lines.pop();
+ if(!lines.length)throw csvError(1,"ملف فارغ","Empty file");
+ var header=lines[0].replace(/\r$/,"");
+ var expected=mode==="hourly"?"hour,lux":"x_m,y_m,lux";
+ var headerFields=null;
+ try{headerFields=parseCsvLine(header,1);}catch(e){headerFields=null;}
+ if(header!==expected&&(!headerFields||headerFields.length!==expected.split(",").length||headerFields.join(",")!==expected))
+  throw csvError(1,"ترويسة خاطئة — المتوقع بالضبط: "+expected,"Wrong header — expected exactly: "+expected);
+ var rows=[],seen={};
+ for(var li=1;li<lines.length;li++){
+  if(li>5000)throw csvError(li+1,"أكثر من 5000 صف بيانات","More than 5000 data rows");
+  var raw=lines[li].replace(/\r$/,"");
+  if(raw.trim()==="")throw csvError(li+1,"سطر فارغ مرفوض","Blank line rejected");
+  var f=parseCsvLine(raw,li+1);
+  var want=mode==="hourly"?2:3;
+  if(f.length!==want)throw csvError(li+1,"عدد أعمدة خاطئ: "+f.length+" بدل "+want,"Wrong column count: "+f.length+" instead of "+want);
+  if(mode==="hourly"){
+   var hour=strictNum(f[0],li+1),luxH=strictNum(f[1],li+1);
+   if(!Number.isInteger(hour)||hour<0||hour>23)throw csvError(li+1,"ساعة يجب أن تكون صحيحة 0–23","Hour must be an integer 0–23");
+   if(luxH<0||luxH>200000)throw csvError(li+1,"lux خارج 0–200000","lux outside 0–200000");
+   if(seen["h"+hour])throw csvError(li+1,"ساعة مكررة: "+hour,"Duplicate hour: "+hour);
+   seen["h"+hour]=1;rows.push({hour:hour,lux:luxH});
+  }else{
+   var x=strictNum(f[0],li+1),y=strictNum(f[1],li+1),lux=strictNum(f[2],li+1);
+   if(x<-1000||x>1000||y<-1000||y>1000)throw csvError(li+1,"x/y خارج ±1000 m","x/y outside ±1000 m");
+   if(lux<0||lux>200000)throw csvError(li+1,"lux خارج 0–200000","lux outside 0–200000");
+   var key=x+"|"+y;
+   if(seen[key])throw csvError(li+1,"نقطة مكررة: "+key,"Duplicate point: "+key);
+   seen[key]=1;rows.push({x:x,y:y,lux:lux});
+  }
+ }
+ var minRows=mode==="hourly"?2:4;
+ if(rows.length<minRows)throw csvError(lines.length+1,"صفوف بيانات أقل من الحد الأدنى "+minRows,"Fewer data rows than the minimum "+minRows);
+ return rows;
+}
+function renderCsvStats(){
+ var target=num("csvTarget");
+ var okT=fin(target)&&target>=0&&target<=200000;
+ if(!csvState.rows||!okT){
+  S.csvAvg=null;S.csvMin=null;S.csvMax=null;S.csvU0=null;S.csvBelow=null;S.csvCount=null;S.csvAutonomy=null;S.csvU1=null;
+  if(csvState.rows&&!okT){setErr("err7",bad());outRows($("res7"),[["متوسط القياسات","Survey average",null,1,"lux"]]);}
+  return;
+ }
+ var vals=csvState.rows.map(function(r){return r.lux;});
+ S.csvCount=vals.length;
+ S.csvAvg=vals.reduce(function(a,b){return a+b;},0)/vals.length;
+ S.csvMin=Math.min.apply(null,vals);S.csvMax=Math.max.apply(null,vals);
+ S.csvU0=S.csvAvg>0?S.csvMin/S.csvAvg:null;
+ var below=vals.filter(function(v){return v<target;}).length;
+ S.csvBelow=100*below/vals.length;
+ var u1=S.csvMax>0?S.csvMin/S.csvMax:null;S.csvU1=u1;
+ setErr("err7",null);
+ if(csvState.mode==="hourly"){
+  var autonomy=100*(vals.length-below)/vals.length;
+  S.csvAutonomy=autonomy;
+  outRows($("res7"),[
+   ["عدد الساعات","Hours count",S.csvCount,0,""],
+   [csvState.synthetic?"متوسط الإضاءة الساعية (عيّنة اصطناعية موسومة)":"متوسط الإضاءة الساعية المقاسة",csvState.synthetic?"Mean hourly illuminance (labelled synthetic sample)":"Measured mean hourly illuminance",S.csvAvg,1,"lux"],
+   ["أدنى إضاءة ساعية","Minimum hourly illuminance",S.csvMin,1,"lux"],
+   ["أقصى إضاءة ساعية","Maximum hourly illuminance",S.csvMax,1,"lux"],
+   ["ساعات دون الهدف","Hours below target",S.csvBelow,1,"%"],
+   ["استقلالية ساعية (≥ الهدف)","Hourly autonomy (≥ target)",autonomy,1,"%"]
+  ]);
+ }else{
+  S.csvAutonomy=null;
+  outRows($("res7"),[
+   ["عدد نقاط القياس","Survey points",S.csvCount,0,""],
+   [csvState.synthetic?"متوسط الإضاءة (عيّنة اصطناعية موسومة)":"متوسط الإضاءة المقاسة",csvState.synthetic?"Mean illuminance (labelled synthetic sample)":"Measured mean illuminance",S.csvAvg,1,"lux"],
+   ["أدنى نقطة","Minimum point",S.csvMin,1,"lux"],
+   ["أقصى نقطة","Maximum point",S.csvMax,1,"lux"],
+   ["انتظام U0 = Emin/Eavg","Uniformity U0 = Emin/Eavg",S.csvU0,3,""],
+   ["انتظام U1 = Emin/Emax","Uniformity U1 = Emin/Emax",u1,3,""],
+   ["نقاط دون الهدف","Points below target",S.csvBelow,1,"%"]
+  ]);
+ }
+}
+function analyzeCsv(){
+ var mode=$("csvMode").value;
+ try{
+  var rows=parseCsv($("csvText").value,mode);
+  csvState.rows=rows;csvState.mode=mode;csvState.error=null;
+  csvState.statusAr="تم تحليل "+rows.length+" صفاً بنجاح"+(csvState.synthetic?" — عيّنة اصطناعية موسومة، ليست قياسات حقيقية.":" — بيانات أدخلتها أنت.");
+  csvState.statusEn="Analyzed "+rows.length+" rows successfully"+(csvState.synthetic?" — labelled synthetic sample, not real measurements.":" — data you entered.");
+  $("csvStatus").textContent=L(csvState.statusAr,csvState.statusEn);
+  logEvent("حُلّل CSV ("+rows.length+" صفاً)","CSV analyzed ("+rows.length+" rows)");
+ }catch(e){
+  csvState.rows=null;csvState.mode=null;csvState.error=e;
+  csvState.statusAr="";csvState.statusEn="";
+  $("csvStatus").textContent="";
+  setErr("err7",L("خطأ CSV سطر "+(e.line||"?")+": "+(e.ar||e.message),"CSV error line "+(e.line||"?")+": "+(e.en||e.message)));
+  outRows($("res7"),[["متوسط القياسات","Survey average",null,1,"lux"]]);
+  logEvent("رُفض CSV: سطر "+(e.line||"?"),"CSV rejected: line "+(e.line||"?"));
+ }
+ compute();
+}
+function loadSample(){
+ var mode=$("csvMode").value;
+ $("csvText").value=mode==="hourly"?SAMPLE_HOURLY:SAMPLE_GRID;
+ csvState.synthetic=true;
+ analyzeCsv();
+}
+function switchCsvMode(){
+ var mode=$("csvMode").value,other=mode==="hourly"?"grid":"hourly";
+ csvStore[other]={text:$("csvText").value,synthetic:csvState.synthetic};
+ var saved=csvStore[mode];
+ if(saved){$("csvText").value=saved.text;csvState.synthetic=saved.synthetic;}
+ else{$("csvText").value=mode==="hourly"?SAMPLE_HOURLY:SAMPLE_GRID;csvState.synthetic=true;}
+ analyzeCsv();
+}
+/* ---------- Export ---------- */
+function exportRows(){
+ var src=L("مدخلات المستخدم (الافتراضية مثال تعليمي)","user inputs (defaults are an educational example)");
+ var csvSrc=csvState.synthetic?L("عيّنة اصطناعية موسومة","LABELLED SYNTHETIC SAMPLE"):L("بيانات CSV أدخلها المستخدم","user-entered CSV data");
+ var rows=[
+  ["point_illuminance","إضاءة نقطة الحساب",S.pointE,"lux",src],
+  ["grid_average","متوسط شبكة مستوى العمل",S.gridAvg,"lux",src],
+  ["grid_min","أدنى الشبكة",S.gridMin,"lux",src],
+  ["grid_max","أقصى الشبكة",S.gridMax,"lux",src],
+  ["grid_u0","انتظام الشبكة U0",S.gridU0,"",src],
+  ["efficacy","فعالية الوحدة",S.efficacy,"lm/W",src],
+  ["rcr","نسبة تجويف الغرفة RCR",S.rcr,"",src],
+  ["cu_simplified_table","CU جدول مبسّط موسوم",S.cu,"",src],
+  ["luminaires_required","وحدات مطلوبة",S.nReq,"",src],
+  ["achieved_illuminance","إضاءة محققة",S.achievedE,"lux",src],
+  ["daylight_factor_bre_simplified","عامل ضوء نهار BRE مبسّط موسوم",S.df,"%",src],
+  ["daylight_autonomy_lite_synthetic","استقلالية ضوء نهار مبسّطة (ملف اصطناعي موسوم)",S.autonomy,"%",src],
+  ["flicker_percent","نسبة الوميض",S.flickerPct,"%",src],
+  ["flicker_index","مؤشر الوميض",S.flickerIndex,"",src],
+  ["ugr_simplified_estimate","تقدير UGR مبسّط موسوم",S.ugr,"",src],
+  ["lpd","كثافة قدرة الإضاءة LPD",S.lpd,"W/m2",src],
+  ["annual_kwh","طاقة سنوية",S.annualKwh,"kWh/yr",src],
+  ["annual_cost","كلفة سنوية بتعريفة مدخلة",S.annualCost,"$/yr",src],
+  ["annual_co2","انبعاثات سنوية بعامل مدخل",S.annualCo2,"kgCO2/yr",src],
+  ["payback_years","استرداد بسيط",S.payback,"yr",src],
+  ["npv_lite_simplified","NPV-lite مبسّط موسوم",S.npv,"$",src],
+  ["road_average","متوسط إضاءة الطريق",S.roadAvg,"lux",src],
+  ["road_u0","انتظام الطريق U0",S.roadU0,"",src],
+  ["ti_simplified","TI مبسّط موسوم",S.ti,"%",src],
+  ["emergency_required_ah_simplified","سعة طوارئ مطلوبة مبسّطة موسومة",S.reqAh,"Ah",src],
+  ["csv_count","عدد صفوف CSV",S.csvCount,"count",csvSrc],
+  ["csv_average","متوسط قياسات CSV",S.csvAvg,"lux",csvSrc],
+  ["csv_min","أدنى قياسات CSV",S.csvMin,"lux",csvSrc],
+  ["csv_max","أقصى قياسات CSV",S.csvMax,"lux",csvSrc],
+  ["csv_u0","انتظام قياسات CSV ‏U0",S.csvU0,"",csvSrc],
+  ["csv_u1","انتظام قياسات CSV ‏U1",S.csvU1,"",csvSrc],
+  ["csv_below_target_percent","نسبة دون الهدف CSV",S.csvBelow,"%",csvSrc],
+  ["csv_hourly_autonomy_percent","استقلالية CSV الساعية",S.csvAutonomy,"%",csvSrc],
+  ["csv_target","هدف مقارنة CSV",csvState.rows?num("csvTarget"):null,"lux",csvSrc]
+ ];
+ var EN={point_illuminance:"Calculation-point illuminance",grid_average:"Workplane grid average",grid_min:"Grid minimum",grid_max:"Grid maximum",grid_u0:"Grid uniformity U0",efficacy:"Luminaire efficacy",rcr:"Room cavity ratio RCR",cu_simplified_table:"CU (labelled simplified table)",luminaires_required:"Luminaires required",achieved_illuminance:"Achieved illuminance",daylight_factor_bre_simplified:"Daylight factor (labelled simplified BRE)",daylight_autonomy_lite_synthetic:"Daylight autonomy-lite (labelled synthetic profile)",flicker_percent:"Flicker percent",flicker_index:"Flicker index",ugr_simplified_estimate:"Labelled simplified UGR estimate",lpd:"Lighting power density LPD",annual_kwh:"Annual energy",annual_cost:"Annual cost (entered tariff)",annual_co2:"Annual emissions (entered factor)",payback_years:"Simple payback",npv_lite_simplified:"Labelled simplified NPV-lite",road_average:"Road average illuminance",road_u0:"Road uniformity U0",ti_simplified:"Labelled simplified TI",emergency_required_ah_simplified:"Required emergency capacity (labelled simplified)",csv_count:"CSV row count",csv_average:"CSV survey average",csv_min:"CSV minimum",csv_max:"CSV maximum",csv_u0:"CSV uniformity U0",csv_u1:"CSV uniformity U1",csv_below_target_percent:"CSV % below target",csv_hourly_autonomy_percent:"CSV hourly autonomy",csv_target:"CSV comparison target"};
+ return rows.filter(function(r){return fin(r[2]);}).map(function(r){return [r[0],r[1],r[2],r[3],r[4],EN[r[0]]||r[0]];});
+}
+function csvSafe(s){
+ s=String(s);
+ if(/^\s*[=+\-@\t\r]/.test(s))s="'"+s;
+ return '"'+s.replace(/"/g,'""')+'"';
+}
+function download(name,content,type){
+ var blob=new Blob([content],{type:type});
+ var a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+}
+$("expCsv").addEventListener("click",function(){
+ var rows=exportRows();
+ if(!rows.length){logEvent("لا نتائج صالحة للتصدير — صحّح المدخلات أولاً","No valid results to export — fix the inputs first");return;}
+ var lines=["key,label_ar,label_en,value,unit,source"];
+ rows.forEach(function(r){lines.push([csvSafe(r[0]),csvSafe(r[1]),csvSafe(r[5]),r[2],csvSafe(r[3]),csvSafe(r[4])].join(","));});
+ download("lab62-lighting-results.csv","\uFEFF"+lines.join("\n"),"text/csv;charset=utf-8");
+ logEvent("صُدّرت النتائج CSV","Results exported as CSV");
+});
+$("expJson").addEventListener("click",function(){
+ var rows=exportRows();
+ if(!rows.length){logEvent("لا نتائج صالحة للتصدير — صحّح المدخلات أولاً","No valid results to export — fix the inputs first");return;}
+ var obj={lab:"LAB 62 — Lighting & Illumination Engineering Lab",developer:"Developer Mortada / المطور مرتضى",
+  note:"Educational only — not a lighting design or compliance certification; simplified models labelled.",
+  noteAr:"تعليمي فقط — ليس تصميم إضاءة ولا شهادة مطابقة؛ النماذج المبسّطة موسومة.",
+  csvMode:csvState.mode,csvSynthetic:!!csvState.synthetic,
+  exportedAt:new Date().toISOString(),
+  results:rows.map(function(r){return {key:r[0],labelAr:r[1],labelEn:r[5],value:r[2],unit:r[3],source:r[4]};})};
+ download("lab62-lighting-results.json",JSON.stringify(obj,null,2),"application/json");
+ logEvent("صُدّرت النتائج JSON","Results exported as JSON");
+});
+/* ---------- Language ---------- */
+function applyLang(){
+ document.documentElement.lang=LANG;
+ document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-ar]").forEach(function(el){
+  var v=el.getAttribute(LANG==="ar"?"data-ar":"data-en");
+  if(v!==null)el.textContent=v;
+ });
+ document.querySelectorAll("[data-ar-ph]").forEach(function(el){
+  el.placeholder=el.getAttribute(LANG==="ar"?"data-ar-ph":"data-en-ph")||"";
+ });
+ $("langBtn").textContent=LANG==="ar"?"English":"العربية";
+ document.title=LANG==="ar"?"LAB 62 — مختبر هندسة الإضاءة والإنارة | المطور مرتضى":"LAB 62 — Lighting & Illumination Engineering Lab | Developer Mortada";
+ document.querySelectorAll("[data-ar-aria]").forEach(function(el){
+  el.setAttribute("aria-label",el.getAttribute(LANG==="ar"?"data-ar-aria":"data-en-aria")||"");
+ });
+ compute();
+ $("csvStatus").textContent=L(csvState.statusAr||"",csvState.statusEn||"");
+ if(!csvState.rows)outRows($("res7"),[["متوسط القياسات","Survey average",null,1,"lux"]]);
+ if(csvState.error){
+  var e=csvState.error;
+  setErr("err7",e.line?L("خطأ CSV سطر "+e.line+": "+(e.ar||e.message),"CSV error line "+e.line+": "+(e.en||e.message)):L(e.ar||e.message,e.en||e.message));
+ }
+}
+$("langBtn").addEventListener("click",function(){
+ LANG=LANG==="ar"?"en":"ar";applyLang();
+ logEvent("بُدّلت اللغة","Language switched");
+});
+/* ---------- Input wiring ---------- */
+document.querySelectorAll("input,select").forEach(function(el){
+ if(el.id==="csvText"||el.id==="csvFile"||el.id==="sabInput"||el.id==="csvMode")return;
+ el.addEventListener("input",compute);
+});
+$("csvAnalyze").addEventListener("click",analyzeCsv);
+$("csvSample").addEventListener("click",loadSample);
+$("csvMode").addEventListener("change",switchCsvMode);
+$("csvText").addEventListener("input",function(){
+ csvState.synthetic=false;csvState.rows=null;csvState.mode=null;csvState.error=null;
+ csvState.statusAr="عُدّل النص — اضغط «تحليل CSV» لنتائج جديدة. النتائج القديمة فُرّغت.";
+ csvState.statusEn="Text edited — press Analyze CSV for new results. Old results cleared.";
+ $("csvStatus").textContent=L(csvState.statusAr,csvState.statusEn);
+ setErr("err7",null);
+ outRows($("res7"),[["متوسط القياسات","Survey average",null,1,"lux"]]);
+ compute();
+});
+$("csvFileBtn").addEventListener("click",function(){$("csvFile").click();});
+$("csvFile").addEventListener("change",function(){
+ var f=this.files&&this.files[0];this.value="";if(!f)return;
+ function fileFail(ar,en){
+  csvState.rows=null;csvState.mode=null;csvState.synthetic=false;
+  csvState.error={line:0,ar:ar,en:en};csvState.statusAr="";csvState.statusEn="";
+  $("csvStatus").textContent="";
+  setErr("err7",L(ar,en));
+  outRows($("res7"),[["متوسط القياسات","Survey average",null,1,"lux"]]);
+  compute();
+ }
+ if(f.size>2*1024*1024){fileFail("الملف أكبر من 2 MB — رُفض وفُرّغت النتائج القديمة.","File larger than 2 MB — rejected and old results cleared.");return;}
+ var reader=new FileReader();
+ reader.onload=function(){$("csvText").value=String(reader.result||"");csvState.synthetic=false;analyzeCsv();};
+ reader.onerror=function(){fileFail("تعذّرت قراءة الملف — فُرّغت النتائج القديمة.","Could not read the file — old results cleared.");};
+ reader.readAsText(f);
+});
+/* ---------- Sabouna AI ---------- */
+var sabHistory=[],sabBusy=false;
+function sabMsg(text,who){
+ var d=document.createElement("div");d.className="msg "+who;d.textContent=text;
+ $("sabMsgs").appendChild(d);$("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;
+ return d;
+}
+$("sabBtn").addEventListener("click",function(){
+ var p=$("sabPanel"),open=p.classList.toggle("open");
+ $("sabBtn").setAttribute("aria-expanded",open?"true":"false");
+ if(open&&!$("sabMsgs").children.length)
+  sabMsg(L("أهلاً! أنا صابونة AI. اسألني عن المختبر أو قيمك الحالية — أجاوب محلياً من بياناتك الحية.","Hi! I'm Sabouna AI. Ask me about the lab or your current values — I answer locally from your live data."),"sab");
+ if(open)$("sabInput").focus();
+});
+function closeSab(){
+ $("sabPanel").classList.remove("open");$("sabBtn").setAttribute("aria-expanded","false");
+ $("sabBtn").focus();
+}
+$("sabClose").addEventListener("click",closeSab);
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape"&&$("sabPanel").classList.contains("open"))closeSab();
+});
+document.querySelectorAll(".chip").forEach(function(ch){
+ ch.addEventListener("click",function(){
+  $("sabInput").value=LANG==="ar"?ch.getAttribute("data-q-ar"):ch.getAttribute("data-q-en");
+  $("sabForm").dispatchEvent(new Event("submit",{cancelable:true}));
+ });
+});
+document.addEventListener("pointermove",function(e){
+ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var btn=$("sabBtn");if(!btn)return;
+ var r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ var dx=e.clientX-cx,dy=e.clientY-cy,dist=Math.hypot(dx,dy)||1;
+ var mx=dx/dist*3,my=dy/dist*3;
+ document.querySelectorAll("#sabBtn .pupil").forEach(function(p){
+  p.style.transform="translate("+mx+"px,"+my+"px)";
+ });
+},{passive:true});
+function localAnswer(q){
+ var s=q.toLowerCase();
+ if(/certif|compliance|اعتماد|شهادة|مطابقة/.test(s))
+  return L("هذا المختبر تعليمي فقط ولا يصدر شهادة مطابقة ولا اعتماد تصميم إضاءة. أقدر أشرح الحسابات أو قيمك الحالية، ولأي مشروع حقيقي راجع مهندس إضاءة مؤهلاً وبيانات المصنّع والمعايير.","This lab is educational only and issues no compliance certificate or lighting-design approval. I can explain the calculations or your current values; for a real project consult a qualified lighting engineer, manufacturer data and standards.");
+ if(/what is this|about this lab|شنو هذا|ما هذا|عن المختبر/.test(s))
+  return L("هذا LAB 62 — مختبر هندسة الإضاءة والإنارة من المطور مرتضى: قياس ضوئي وشبكة مستوى عمل، طريقة لومن بجدول CU مبسّط موسوم، ضوء نهار، لون ووميض وتقدير UGR مبسّط موسوم، طاقة وتحديث، شوارع وطوارئ، وقياسات CSV صارمة. تعليمي فقط، بلا بيانات IES من مصنّع.","This is LAB 62 — the Lighting & Illumination Engineering Lab by Developer Mortada: photometry and workplane grid, lumen method with a labelled simplified CU table, daylighting, color/flicker and a labelled simplified UGR estimate, energy and retrofit, street and emergency lighting, and strict survey CSV. Educational only, no manufacturer IES data.");
+ if(/how (do i|to) use (this|the) (lab|page|tool)|شلون أستخدم|كيف أستخدم|طريقة الاستخدام/.test(s))
+  return L("عدّل أي مدخل بالأقسام السبعة وستتحدث اللوحة والرسوم فوراً. الصق قياسات CSV بالترويسة الدقيقة واضغط تحليل، وصدّر النتائج CSV/JSON من اللوحة. المدخل غير الصالح يفرّغ نتائجه بدل عرض قيم قديمة.","Edit any input in the seven sections and the dashboard and charts update at once. Paste survey CSV with the exact header and press Analyze; export results as CSV/JSON from the dashboard. Invalid inputs clear their results instead of showing stale values.");
+ if(/contact|instagram|تواصل|انستغرام|هاتف|رقم/.test(s))
+  return L("تواصل المطور مرتضى: إنستغرام @hd34، وهاتف +17633422732 و+447576061496 (روابط بالتذييل).","Developer Mortada contact: Instagram @hd34, phone +17633422732 and +447576061496 (links in the footer).");
+ if(/who (made|developed) (you|this)|who is the developer|your name|who are you|منو سواك|منو سوّاك|من صنعك|شنو اسمك|اسمك شنو|منو المطور|من المطور|مطورك|اسم المطور|انت منو/.test(s))
+  return L("أنا صابونة AI، صنعني المطور مرتضى / Developer Mortada ضمن MURTAZA ENGINEERING & TECHNOLOGY LABS.","I am Sabouna AI, made by Developer Mortada / المطور مرتضى, within MURTAZA ENGINEERING & TECHNOLOGY LABS.");
+ var cue=/\b(current|currently|now|today|my)\b|الحالي|الآن|عندي|قيم/.test(s)||(/شنو|كم/.test(s)&&s.trim().split(/\s+/).length<=7);
+ if(!cue)return null;
+ var topics=[
+  [/dashboard|kpi|المؤشرات|اللوحة/,function(){return fin(S.gridAvg)&&fin(S.nReq)?L("اللوحة الحالية: متوسط شبكة "+fmt(S.gridAvg,0)+" lux، وحدات مطلوبة "+fmt(S.nReq,0)+"، محققة "+fmt(S.achievedE,0)+" lux، DF ‏"+fmt(S.df,2)+"٪، طاقة سنوية "+fmt(S.annualKwh,0)+" kWh.","Current dashboard: grid average "+fmt(S.gridAvg,0)+" lux, luminaires required "+fmt(S.nReq,0)+", achieved "+fmt(S.achievedE,0)+" lux, DF "+fmt(S.df,2)+"%, annual energy "+fmt(S.annualKwh,0)+" kWh."):null;}],
+  [/lumen|luminaires?|\bcu\b|\brcr\b|لومن|وحدات مطلوبة|كم وحدة/,function(){return fin(S.nReq)?L("طريقة اللومن الحالية: RCR ‏"+fmt(S.rcr,2)+"، CU مبسّط "+fmt(S.cu,3)+"، مطلوب "+fmt(S.nReq,0)+" وحدة، والمحققة بالمركّب "+fmt(S.achievedE,0)+" lux.","Current lumen method: RCR "+fmt(S.rcr,2)+", simplified CU "+fmt(S.cu,3)+", required "+fmt(S.nReq,0)+" luminaires, achieved with installed count "+fmt(S.achievedE,0)+" lux."):null;}],
+  [/csv|survey|قياسات/,function(){return fin(S.csvAvg)?L("آخر تحليل CSV: متوسط "+fmt(S.csvAvg,0)+" lux، أدنى "+fmt(S.csvMin,0)+"، أقصى "+fmt(S.csvMax,0)+"، ودون الهدف "+fmt(S.csvBelow,0)+"٪"+(csvState.synthetic?" (عيّنة اصطناعية موسومة).":"."),"Latest CSV analysis: average "+fmt(S.csvAvg,0)+" lux, min "+fmt(S.csvMin,0)+", max "+fmt(S.csvMax,0)+", below target "+fmt(S.csvBelow,0)+"%"+(csvState.synthetic?" (labelled synthetic sample).":".")):null;}],
+  [/daylight|\bdf\b|autonomy|ضوء النهار|استقلالية/,function(){return fin(S.df)?L("ضوء النهار الحالي: DF تقريب BRE مبسّط "+fmt(S.df,2)+"٪، داخلي "+fmt(S.dayLux,0)+" lux عند الخارجي المدخل، واستقلالية مبسّطة "+fmt(S.autonomy,0)+"٪ بملف اصطناعي موسوم.","Current daylight: simplified BRE DF "+fmt(S.df,2)+"%, interior "+fmt(S.dayLux,0)+" lux at the entered exterior level, autonomy-lite "+fmt(S.autonomy,0)+"% on a labelled synthetic profile."):null;}],
+  [/flicker|وميض/,function(){return fin(S.flickerPct)?L("الوميض الحالي: نسبة "+fmt(S.flickerPct,1)+"٪ ومؤشر "+fmt(S.flickerIndex,3)+" لشكل الموجة المختار.","Current flicker: "+fmt(S.flickerPct,1)+"% percent, index "+fmt(S.flickerIndex,3)+" for the chosen waveform."):null;}],
+  [/ugr|glare|وهج/,function(){return fin(S.ugr)?L("تقدير UGR المبسّط الموسوم الحالي "+fmt(S.ugr,1)+" — ليس حساباً معيارياً من تخطيط وبيانات فوتومترية.","Current labelled simplified UGR estimate is "+fmt(S.ugr,1)+" — not a standards calculation from layout and photometry."):null;}],
+  [/energy|cost|payback|طاقة|كلفة|استرداد/,function(){return fin(S.annualKwh)?L("الطاقة الحالية: LPD ‏"+fmt(S.lpd,1)+" W/m²، سنوياً "+fmt(S.annualKwh,0)+" kWh بكلفة "+fmt(S.annualCost,0)+" $/سنة، واسترداد التحديث "+fmt(S.payback,1)+" سنة (مبسّط موسوم).","Current energy: LPD "+fmt(S.lpd,1)+" W/m², "+fmt(S.annualKwh,0)+" kWh/yr costing "+fmt(S.annualCost,0)+" $/yr, retrofit payback "+fmt(S.payback,1)+" years (labelled simplified)."):null;}],
+  [/\broad\b|street|طريق|شارع/,function(){return fin(S.roadAvg)?L("الطريق الحالي: متوسط "+fmt(S.roadAvg,1)+" lux وانتظام U0 ‏"+fmt(S.roadU0,2)+" وTI مبسّط موسوم "+fmt(S.ti,1)+"٪.","Current road: average "+fmt(S.roadAvg,1)+" lux, uniformity U0 "+fmt(S.roadU0,2)+", labelled simplified TI "+fmt(S.ti,1)+"%."):null;}],
+  [/emergency|battery|طوارئ|بطارية/,function(){return fin(S.reqAh)?L("الطوارئ الحالية: حمل "+fmt(S.emergLoad,0)+" W، سعة مطلوبة "+fmt(S.reqAh,1)+" Ah، ومدة المتوفرة "+fmt(S.emergDuration,1)+" ساعة (مبسّط موسوم).","Current emergency: load "+fmt(S.emergLoad,0)+" W, required capacity "+fmt(S.reqAh,1)+" Ah, available duration "+fmt(S.emergDuration,1)+" h (labelled simplified)."):null;}],
+  [/illuminance|lux|إضاءة|لوكس/,function(){return fin(S.gridAvg)?L("الإضاءة الحالية: نقطة الحساب "+fmt(S.pointE,0)+" lux، متوسط الشبكة "+fmt(S.gridAvg,0)+" lux، وانتظام U0 ‏"+fmt(S.gridU0,2)+".","Current illuminance: calculation point "+fmt(S.pointE,0)+" lux, grid average "+fmt(S.gridAvg,0)+" lux, uniformity U0 "+fmt(S.gridU0,2)+"."):null;}]
+ ];
+ for(var i=0;i<topics.length;i++){
+  if(topics[i][0].test(s)){
+   var a=topics[i][1]();
+   if(a)return a;
+   return L("هذه القيمة غير متاحة الآن لأن مدخلات قسمها غير صالحة — صحّح المدخلات وستظهر فوراً.","That value is unavailable right now because its section inputs are invalid — fix the inputs and it will appear at once.");
+  }
+ }
+ return null;
+}
+$("sabForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var q=$("sabInput").value.trim();if(!q)return;
+ var qLang=/[\u0600-\u06FF]/.test(q)?"ar":"en";
+ var saveLang=LANG;LANG=qLang;
+ $("sabInput").value="";
+ sabMsg(q,"me");
+ var local=localAnswer(q);
+ if(local){sabMsg(local,"sab");LANG=saveLang;return;}
+ if(sabBusy){LANG=saveLang;sabMsg(qLang==="ar"?"لحظة، جاي أجاوب على السؤال السابق…":"One moment, answering the previous question…","sab");return;}
+ var thinking=sabMsg(qLang==="ar"?"صابونة جاي تشتغل…":"Sabouna is working…","sab");
+ var payload={message:q,project:"LAB 62 — Lighting & Illumination Engineering Lab",lang:qLang,history:sabHistory.slice(-10)};
+ LANG=saveLang;sabBusy=true;$("sabSend").disabled=true;
+ var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+ var timer=ctrl?setTimeout(function(){ctrl.abort();},30000):null;
+ fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
+ .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
+ .then(function(data){
+  var ans=(data&&(data.reply||data.answer||data.message))||"";
+  if(typeof ans!=="string")throw new Error("bad reply");
+  if(!ans)throw new Error("empty");
+  thinking.textContent=ans;
+  sabHistory.push({role:"user",content:q},{role:"assistant",content:ans});
+  sabHistory=sabHistory.slice(-10);
+ })
+ .catch(function(){
+  thinking.textContent=qLang==="ar"?"تعذّر الوصول لمساعد صابونة الآن — جرّب بعد قليل. أسئلة قيم المختبر الحالية أجاوبها محلياً فوراً.":"Couldn't reach the Sabouna assistant right now — try again shortly. Questions about the lab's current values I answer locally at once.";
+ })
+ .then(function(){if(timer)clearTimeout(timer);sabBusy=false;$("sabSend").disabled=false;$("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;});
+});
+/* ---------- Animation v2 living hero (single rAF) ---------- */
+(function(){
+ var cv=$("heroCanvas");if(!cv)return;
+ var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ var glow=$("mzGlow"),gx=innerWidth/2,gy=200,tx=gx,ty=gy;
+ document.addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY;},{passive:true});
+ var parts=[];for(var i=0;i<42;i++)parts.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.2,s:0.2+Math.random()*0.8,c:["#34d399","#7dd3fc","#fbbf24"][i%3]});
+ function draw(t){
+  var s=setupCanvas(cv),ctx=s.ctx,W=s.w,H=s.h;
+  if(!ctx)return;
+  ctx.clearRect(0,0,W,H);
+  parts.forEach(function(p){
+   var px=((p.x+t*0.000012*p.s)%1)*W,py=(p.y+Math.sin(t*0.001*p.s+p.x*9)*0.012)*H;
+   ctx.globalAlpha=0.55;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(px,py,p.r,0,7);ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  /* window daylight beam (right) */
+  var beam=ctx.createLinearGradient(W*0.86,0,W*0.45,H);
+  beam.addColorStop(0,"rgba(251,191,36,.34)");beam.addColorStop(1,"rgba(251,191,36,0)");
+  ctx.fillStyle=beam;ctx.beginPath();
+  ctx.moveTo(W*0.88,H*0.08);ctx.lineTo(W*0.98,H*0.08);ctx.lineTo(W*0.62,H*0.92);ctx.lineTo(W*0.40,H*0.92);
+  ctx.closePath();ctx.fill();
+  ctx.strokeStyle="rgba(125,211,252,.8)";ctx.lineWidth=2;
+  ctx.strokeRect(W*0.88,H*0.08,W*0.10,H*0.34);
+  ctx.beginPath();ctx.moveTo(W*0.93,H*0.08);ctx.lineTo(W*0.93,H*0.42);ctx.stroke();
+  /* ceiling luminaires with pulsing cones */
+  var floorY=H*0.92;
+  for(var li=0;li<4;li++){
+   var lx=W*(0.14+li*0.20),ly=H*0.14;
+   var pulse=0.72+0.28*Math.sin(t*0.004+li*1.3);
+   var cone=ctx.createLinearGradient(lx,ly,lx,floorY);
+   cone.addColorStop(0,"rgba(251,191,36,"+(0.30*pulse)+")");
+   cone.addColorStop(1,"rgba(251,191,36,0)");
+   ctx.fillStyle=cone;ctx.beginPath();
+   ctx.moveTo(lx-14,ly+8);ctx.lineTo(lx+14,ly+8);
+   ctx.lineTo(lx+W*0.085,floorY);ctx.lineTo(lx-W*0.085,floorY);
+   ctx.closePath();ctx.fill();
+   ctx.fillStyle="#0b2a4a";ctx.strokeStyle="#7dd3fc";ctx.lineWidth=2;
+   ctx.beginPath();ctx.rect(lx-26,ly-8,52,14);ctx.fill();ctx.stroke();
+   ctx.fillStyle="rgba(251,191,36,"+pulse+")";
+   ctx.beginPath();ctx.ellipse(lx,ly+8,20,5,0,0,7);ctx.fill();
+   /* lux pool on floor */
+   ctx.fillStyle="rgba(52,211,153,"+(0.20*pulse)+")";
+   ctx.beginPath();ctx.ellipse(lx,floorY,W*0.085,9,0,0,7);ctx.fill();
+  }
+  ctx.strokeStyle="rgba(125,211,252,.55)";ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,floorY+8);ctx.lineTo(W,floorY+8);ctx.stroke();
+  /* sun */
+  var sunX=W*0.93,sunY=H*0.25;
+  ctx.fillStyle="rgba(251,191,36,.9)";ctx.beginPath();ctx.arc(sunX,sunY,13+2*Math.sin(t*0.005),0,7);ctx.fill();
+  var doc=document.documentElement;
+  var max=doc.scrollHeight-innerHeight;
+  $("mzScroll").style.width=(max>0?(scrollY/max*100):0)+"%";
+  gx+=(tx-gx)*0.08;gy+=(ty-gy)*0.08;
+  if(glow){glow.style.left=gx+"px";glow.style.top=gy+"px";}
+ }
+ function scrollBar(){var doc=document.documentElement;var max=doc.scrollHeight-innerHeight;$("mzScroll").style.width=(max>0?(scrollY/max*100):0)+"%";}
+ var resizeTimer=null;
+ function onResize(){if(resizeTimer)clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(function(){draw(reduced?0:performance.now());scrollBar();compute();},120);}
+ if(reduced){draw(0);scrollBar();
+  window.addEventListener("resize",onResize);
+  window.addEventListener("scroll",scrollBar,{passive:true});
+  return;}
+ var running=true,rafId=null;
+ function loop(t){rafId=null;if(!running)return;draw(t||0);rafId=requestAnimationFrame(loop);}
+ document.addEventListener("visibilitychange",function(){
+  running=!document.hidden;
+  if(!running&&rafId!==null){cancelAnimationFrame(rafId);rafId=null;}
+  if(running&&rafId===null)rafId=requestAnimationFrame(loop);
+ });
+ window.addEventListener("resize",onResize);
+ rafId=requestAnimationFrame(loop);
+})();
+/* ---------- Init ---------- */
+window.__LAB62__={S:S,parseCsv:parseCsv,compute:compute,exportRows:exportRows,localAnswer:localAnswer};
+document.querySelectorAll("[data-ar-aria]").forEach(function(el){el.setAttribute("aria-label",el.getAttribute("data-ar-aria")||"");});
+$("csvText").value=SAMPLE_GRID;
+csvState.synthetic=true;
+compute();
+analyzeCsv();
+logEvent("جاهز — لوحة 14 مؤشراً محسوبة من المدخلات","Ready — 14-indicator dashboard computed from inputs");
+</script>
+</body>
+</html>
